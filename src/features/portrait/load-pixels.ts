@@ -6,6 +6,13 @@ export async function loadPortraitPixels(
   const response = await fetch("/images/portrait/portrait-map.png", { signal });
   if (!response.ok) throw new Error("Portrait image unavailable");
   const blob = await response.blob();
+  return decodePortraitBlob(blob, signal);
+}
+
+export async function decodePortraitBlob(
+  blob: Blob,
+  signal: AbortSignal,
+): Promise<PixelSource> {
   const bitmap = await createImageBitmap(blob);
   try {
     if (signal.aborted) throw new DOMException("Aborted", "AbortError");

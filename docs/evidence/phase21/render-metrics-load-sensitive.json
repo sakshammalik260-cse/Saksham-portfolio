@@ -1,0 +1,253 @@
+{
+  "measuredAt": "2026-12-07T14:57:42.532Z",
+  "origin": "http://127.0.0.1:3000",
+  "methodology": "Headless Chromium; sequential desktop/Pixel 7 emulation; 6.5 seconds after assembly; engine rAF cadence, not GPU timer queries or physical mobile hardware.",
+  "results": [
+    {
+      "name": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "dpr": 1,
+      "count": 84000,
+      "gpu": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "vendor": "Google Inc. (Google)",
+        "contextAttributes": {
+          "alpha": true,
+          "antialias": false,
+          "depth": false,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "low-power",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "bufferBytes": 3360000,
+        "width": 576,
+        "height": 587
+      },
+      "startup": [
+        {
+          "name": "portrait:sampling",
+          "duration": 87.30000000447035
+        },
+        {
+          "name": "portrait:native-context",
+          "duration": 7.800000004470348
+        },
+        {
+          "name": "portrait:context",
+          "duration": 21.5
+        },
+        {
+          "name": "portrait:three-constructor",
+          "duration": 13.699999995529652
+        },
+        {
+          "name": "portrait:compile",
+          "duration": 15.799999997019768
+        }
+      ],
+      "metrics": [
+        {
+          "fps": 41.31418453669093,
+          "count": 84000,
+          "frames": 116,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 3360000,
+          "width": 576,
+          "height": 587
+        },
+        {
+          "fps": 42.297855597088336,
+          "count": 84000,
+          "frames": 159,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 3360000,
+          "width": 576,
+          "height": 587
+        },
+        {
+          "fps": 47,
+          "count": 84000,
+          "frames": 206,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 3360000,
+          "width": 576,
+          "height": 587
+        },
+        {
+          "fps": 43,
+          "count": 84000,
+          "frames": 249,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 3360000,
+          "width": 576,
+          "height": 587
+        },
+        {
+          "fps": 43.28152665748572,
+          "count": 84000,
+          "frames": 293,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 3360000,
+          "width": 576,
+          "height": 587
+        },
+        {
+          "fps": 49.18355301987018,
+          "count": 84000,
+          "frames": 343,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 3360000,
+          "width": 576,
+          "height": 587
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 2.625,
+      "count": 18000,
+      "gpu": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "vendor": "Google Inc. (Google)",
+        "contextAttributes": {
+          "alpha": true,
+          "antialias": false,
+          "depth": false,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "low-power",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "width": 612,
+        "height": 590,
+        "bufferBytes": 720000,
+        "geometries": 1,
+        "programs": 1
+      },
+      "startup": [
+        {
+          "name": "portrait:first-frame",
+          "duration": 113.39999999850988
+        },
+        {
+          "name": "worker:portrait:decode",
+          "duration": 3.1999999955296516
+        },
+        {
+          "name": "worker:portrait:sampling",
+          "duration": 15.600000001490116
+        },
+        {
+          "name": "worker:portrait:native-context",
+          "duration": 4.399999998509884
+        },
+        {
+          "name": "worker:portrait:context",
+          "duration": 12.200000002980232
+        },
+        {
+          "name": "worker:portrait:three-constructor",
+          "duration": 7.800000004470348
+        },
+        {
+          "name": "worker:portrait:compile",
+          "duration": 12.899999998509884
+        }
+      ],
+      "metrics": [
+        {
+          "fps": 60.00393468424158,
+          "count": 18000,
+          "frames": 122,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 720000,
+          "width": 612,
+          "height": 590
+        },
+        {
+          "fps": 60,
+          "count": 18000,
+          "frames": 182,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 720000,
+          "width": 612,
+          "height": 590
+        },
+        {
+          "fps": 60.009837678307946,
+          "count": 18000,
+          "frames": 243,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 720000,
+          "width": 612,
+          "height": 590
+        },
+        {
+          "fps": 59.99400059993999,
+          "count": 18000,
+          "frames": 303,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 720000,
+          "width": 612,
+          "height": 590
+        },
+        {
+          "fps": 60.00983767830792,
+          "count": 18000,
+          "frames": 364,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 720000,
+          "width": 612,
+          "height": 590
+        },
+        {
+          "fps": 58,
+          "count": 18000,
+          "frames": 422,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 720000,
+          "width": 612,
+          "height": 590
+        },
+        {
+          "fps": 60,
+          "count": 18000,
+          "frames": 482,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 720000,
+          "width": 612,
+          "height": 590
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

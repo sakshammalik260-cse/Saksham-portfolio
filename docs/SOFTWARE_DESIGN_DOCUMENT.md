@@ -2,7 +2,7 @@
 
 ## Implemented
 
-Next.js App Router with Server Components. Root layout owns navigation/footer and global theme. Home composes a hero and small content sections. Typed source content is independent of presentation. Phase 2 adds an isolated client portrait lifecycle and a lazy-loaded Three.js engine; no backend/database. Only approved derived local image assets are fetched.
+Next.js App Router with Server Components. Root layout owns navigation/footer and global theme. Home composes a hero and small content sections. Typed source content is independent of presentation. Phase 2.1 uses a server-rendered portrait figure/fallback and small client lifecycle controller. A lazy typed bridge selects mobile OffscreenCanvas worker rendering or desktop/compatibility main-thread rendering, both using the same Three.js runtime. No backend/database. Only approved derived local image assets are fetched. See PARTICLE_ENGINE_ARCHITECTURE.md and PHASE_2_1_REPORT.md for ownership, cleanup and measured limitations.
 
 ## Boundaries
 

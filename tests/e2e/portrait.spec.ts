@@ -1,35 +1,21 @@
+import { PNG } from "pngjs";
 import { expect, test } from "@playwright/test";
 
 async function readFrame(page: import("@playwright/test").Page) {
-  return page.locator('[data-testid="portrait-canvas"]').evaluate(
-    (canvas: HTMLCanvasElement) =>
-      new Promise<number[]>((resolve) => {
-        requestAnimationFrame(() => {
-          const gl = canvas.getContext("webgl2")!;
-          const pixels = new Uint8Array(canvas.width * canvas.height * 4);
-          gl.readPixels(
-            0,
-            0,
-            canvas.width,
-            canvas.height,
-            gl.RGBA,
-            gl.UNSIGNED_BYTE,
-            pixels,
-          );
-          const bins = new Float64Array(32 * 32),
-            counts = new Float64Array(32 * 32);
-          for (let y = 0; y < canvas.height; y += 2)
-            for (let x = 0; x < canvas.width; x += 2) {
-              const bin =
-                Math.min(31, Math.floor((y / canvas.height) * 32)) * 32 +
-                Math.min(31, Math.floor((x / canvas.width) * 32));
-              bins[bin]! += pixels[(y * canvas.width + x) * 4]!;
-              counts[bin]!++;
-            }
-          resolve(Array.from(bins, (sum, i) => sum / Math.max(1, counts[i]!)));
-        });
-      }),
+  const image = PNG.sync.read(
+    await page.getByTestId("portrait-canvas").screenshot(),
   );
+  const bins = new Float64Array(32 * 32),
+    counts = new Float64Array(32 * 32);
+  for (let y = 0; y < image.height; y += 2)
+    for (let x = 0; x < image.width; x += 2) {
+      const bin =
+        Math.min(31, Math.floor((y / image.height) * 32)) * 32 +
+        Math.min(31, Math.floor((x / image.width) * 32));
+      bins[bin]! += image.data[(y * image.width + x) * 4]!;
+      counts[bin]!++;
+    }
+  return Array.from(bins, (sum, i) => sum / Math.max(1, counts[i]!));
 }
 function difference(a: number[], b: number[]) {
   return a.reduce((sum, v, i) => sum + Math.abs(v - b[i]!), 0) / a.length;
@@ -112,6 +98,11 @@ test("reduced motion keeps the static image and disposes rendering on preference
 
 test("unsupported WebGL shows the fallback", async ({ page }) => {
   await page.addInitScript(() => {
+    Object.defineProperty(
+      HTMLCanvasElement.prototype,
+      "transferControlToOffscreen",
+      { value: undefined },
+    );
     const original = HTMLCanvasElement.prototype.getContext;
     Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
       value: function (
@@ -150,14 +141,24 @@ test("context-loss teardown and offscreen animation pause", async ({
   expect(await portrait.getAttribute("data-frames")).toBe(stopped);
   await portrait.scrollIntoViewIfNeeded();
   await expect(portrait).toHaveAttribute("data-running", "true");
-  await page
-    .getByTestId("portrait-canvas")
-    .evaluate((canvas: HTMLCanvasElement) => {
-      canvas
-        .getContext("webgl2")!
-        .getExtension("WEBGL_lose_context")!
-        .loseContext();
+  const worker = page.workers()[0];
+  if (worker) {
+    await worker.evaluate(() => {
+      const runtime = (
+        globalThis as unknown as { portrait: { gl: WebGL2RenderingContext } }
+      ).portrait;
+      runtime.gl.getExtension("WEBGL_lose_context")!.loseContext();
     });
+  } else {
+    await page
+      .getByTestId("portrait-canvas")
+      .evaluate((canvas: HTMLCanvasElement) =>
+        canvas
+          .getContext("webgl2")!
+          .getExtension("WEBGL_lose_context")!
+          .loseContext(),
+      );
+  }
   await expect(portrait).toHaveAttribute("data-reason", "context-loss");
   await expect(page.getByTestId("portrait-canvas")).toHaveCount(0);
   await expect(portrait).toHaveAttribute("data-resources", "disposed");
@@ -210,3 +211,72 @@ test("native touch scrolling is not captured by the portrait", async ({
     .poll(() => page.evaluate(() => scrollY))
     .toBeGreaterThan(before + 40);
 });
+
+test("backend selection and resource cleanup preserve device quality", async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto("/");
+  const portrait = page.getByTestId("particle-portrait");
+  await portrait.scrollIntoViewIfNeeded();
+  await expect(portrait).toHaveAttribute("data-status", "ready", {
+    timeout: 20000,
+  });
+  await expect(portrait).toHaveAttribute(
+    "data-backend",
+    isMobile ? "worker" : "main",
+  );
+  await expect.poll(() => page.workers().length).toBe(isMobile ? 1 : 0);
+  await expect
+    .poll(async () => Number(await portrait.getAttribute("data-buffer-bytes")))
+    .toBeGreaterThan(0);
+  const count = Number(await portrait.getAttribute("data-count"));
+  const bytes = Number(await portrait.getAttribute("data-buffer-bytes"));
+  expect(bytes).toBeGreaterThanOrEqual(count * 40);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(portrait).toHaveAttribute("data-resources", "disposed");
+  await expect(page.getByTestId("portrait-canvas")).toHaveCount(0);
+  await expect.poll(() => page.workers().length).toBe(0);
+});
+
+for (const failure of ["unsupported", "blocked"] as const) {
+  test(`interactive compatibility renderer survives ${failure} worker support`, async ({
+    page,
+  }) => {
+    await page.addInitScript((failure) => {
+      if (failure === "unsupported")
+        Object.defineProperty(
+          HTMLCanvasElement.prototype,
+          "transferControlToOffscreen",
+          { value: undefined },
+        );
+      else
+        Object.defineProperty(window, "Worker", {
+          value: class {
+            constructor() {
+              throw new Error("Worker blocked");
+            }
+          },
+        });
+    }, failure);
+    await page.goto("/");
+    const portrait = page.getByTestId("particle-portrait");
+    await portrait.scrollIntoViewIfNeeded();
+    await expect(portrait).toHaveAttribute("data-status", "ready", {
+      timeout: 20000,
+    });
+    await expect(portrait).toHaveAttribute("data-backend", "main");
+    await expect(portrait).toHaveAttribute("data-assembly", "complete");
+    const before = await readFrame(page);
+    const box = await page.locator(".portrait-renderer").boundingBox();
+    await page.mouse.move(
+      box!.x + box!.width * 0.52,
+      box!.y + box!.height * 0.54,
+    );
+    await expect
+      .poll(async () => Number(await portrait.getAttribute("data-influence")))
+      .toBeGreaterThan(0.9);
+    expect(difference(before, await readFrame(page))).toBeGreaterThan(0.12);
+    expect(page.workers()).toHaveLength(0);
+  });
+}

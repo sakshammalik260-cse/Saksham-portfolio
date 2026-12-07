@@ -1,0 +1,24 @@
+{
+  "desktop": {
+    "beforeSize": [
+      577,
+      651
+    ],
+    "afterSize": [
+      577,
+      651
+    ],
+    "downsampledLuminanceMAE": 0.121826171875
+  },
+  "mobile": {
+    "beforeSize": [
+      919,
+      1053
+    ],
+    "afterSize": [
+      919,
+      1053
+    ],
+    "downsampledLuminanceMAE": 0.19775390625
+  }
+}

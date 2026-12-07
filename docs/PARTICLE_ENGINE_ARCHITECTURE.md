@@ -1,6 +1,20 @@
 # Particle engine architecture
 
-## Implemented Phase 2
+## Phase 2.1 rendering ownership
+
+The server renders the figure and its unchanged optimized WebP directly; a small client controller owns preferences and lifecycle. The image remains visible until an actual rendered frame is submitted. No delayed loader, interaction gate or audit-specific path is used.
+
+The DOM bridge chooses ordinary device capabilities: coarse-pointer/narrow layouts use a dedicated OffscreenCanvas worker when supported. Desktop and unsupported/constructor-blocked worker environments use the main-thread compatibility renderer. An all-worker desktop experiment showed compositor overhead in this software-rendered environment, so desktop retains its original execution policy.
+
+Both paths use the same DOM-independent PortraitRuntime, original GLSL, sampling function, seed, particle budgets, camera framing and spring parameters. The mobile worker owns image decoding, seeded buffer generation, WebGL context/Three initialization, compilation and its RAF loop. The main thread handles passive pointer messages, resize/intersection/visibility events and coarse status/metrics messages. It does not render frames or generate mobile particle buffers.
+
+Worker commands are typed; latest size/pointer/visibility values are retained during asynchronous initialization. Shutdown disposes GPU objects, acknowledges disposal and closes the worker, with a 200ms termination watchdog. Reduced-motion changes, cancellation and context loss retain the existing recognizable static fallback. Timings carry the worker time origin so copied diagnostic measures align with actual stage timestamps.
+
+No depth/stencil attachment is requested: the material already disables depth testing/writes. GPU content remains one Points object, one geometry, one program and one draw call. Vertex buffers remain exactly 40 bytes per initial particle: 3,360,000 desktop / 720,000 mobile. This is buffer storage, not total driver memory. The worker adds an isolate; reduced main-thread heap is not a claim of reduced total memory.
+
+See PHASE_2_1_REPORT.md and evidence/phase21 for comparative traces, all audit runs, screenshots and remaining bottlenecks. Phase 3 is not implemented.
+
+## Phase 2 foundation (retained)
 
 One Three.js 0.187.0 WebGL2 Points object, BufferGeometry and custom GLSL material. React owns lifecycle only. No per-particle React updates, animation library, R3F reconciler or extra frame loop. R3F 9.8.2 was evaluated for React 19 compatibility; a direct renderer gives this single-object scene explicit ownership and fewer layers.
 

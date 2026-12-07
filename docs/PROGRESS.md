@@ -1,5 +1,14 @@
 # Progress
 
+## 2026-12-07 — Phase 2.1
+
+Mobile OffscreenCanvas rendering and a server-rendered fallback reduce startup blocking while preserving the source assets, shader, sampler, particle counts and design CSS. Desktop/compatibility retain interactive main-thread rendering. No Phase 3, push or deployment.
+
+- Fresh baseline mobile 71 / desktop 97; final mobile 90/86/88 (median 88), desktop 98/95. Mobile 90+ is **not consistently achieved**.
+- Mobile median TBT 487 ms versus 2889 ms baseline. Remaining framework/module bootstrap blocking and variable desktop software-rendering cadence are documented limitations.
+- Final application checks/build PASS; 16 unit tests PASS; 25 browser tests PASS, 1 intentional skip; portrait-processing test and frozen/offline install PASS.
+- Report, raw traces/profiles, all final audit results and inspected screenshots: [PHASE_2_1_REPORT.md](PHASE_2_1_REPORT.md). Stop after the validated local commit/report.
+
 ## 2026-12-07 ? Phase 2
 
 Actual-photograph particle portrait implemented; stop after the Phase 2 report and local commit for visual approval. No Phase 3 work authorized.

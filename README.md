@@ -41,7 +41,7 @@ Browser tests start their own production server; port 3000 must be free. Reports
 - assets: private original inputs, ignored by Git and never served.
 - scripts: local tooling; tests: unit and browser suites; docs: architecture and evidence.
 
-Read [Phase 2 report](docs/PHASE_2_REPORT.md), [Phase 1 report](docs/PHASE_1_REPORT.md), [progress](docs/PROGRESS.md) and [decisions](docs/DECISION_LOG.md).
+Read [Phase 2.1 performance report](docs/PHASE_2_1_REPORT.md), [Phase 2 report](docs/PHASE_2_REPORT.md), [Phase 1 report](docs/PHASE_1_REPORT.md), [progress](docs/PROGRESS.md) and [decisions](docs/DECISION_LOG.md).
 
 ## Environment and privacy
 
@@ -55,3 +55,7 @@ No deployment or push was performed. The foundation and dependency lockfile are 
 
 Derived public assets are committed; the running app does not need the private original. With the original available, install scripts/requirements-portrait.txt and run python scripts/prepare_portrait.py, then python scripts/test_portrait.py. The original is never overwritten.
 With a production server running, node scripts/capture-portrait.mjs captures desktop/mobile states and frame cadence under docs/evidence/phase2. See the Phase 2 report for measurements, Lighthouse commands and software-rendering limitations.
+
+## Performance profiling
+
+Run node scripts/profile-portrait.mjs LABEL against the production preview to save a real 4x-CPU CDP profile, browser trace and summary in ignored tmp/phase21. Set EVIDENCE_DIR to docs/evidence/phase21 when using capture-portrait.mjs. Main-thread Resource Timing bytes exclude worker subresources; full audit network evidence is reported separately. See Phase 2.1 report for exact Lighthouse settings, all results, hardware/emulation limits and target status.

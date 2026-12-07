@@ -2,7 +2,7 @@ import { chromium, devices, expect } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
 
 const origin = process.env.PREVIEW_URL || "http://127.0.0.1:3000";
-const directory = "docs/evidence/phase2";
+const directory = process.env.EVIDENCE_DIR || "docs/evidence/phase2";
 await mkdir(directory, { recursive: true });
 const browser = await chromium.launch();
 const results = [];
@@ -26,20 +26,43 @@ for (const mobile of [false, true]) {
     timeout: 20000,
   });
   await expect(portrait).toHaveAttribute("data-assembly", "complete");
-  const gpu = await page.getByTestId("portrait-canvas").evaluate((canvas) => {
-    const gl = canvas.getContext("webgl2");
-    const debug = gl.getExtension("WEBGL_debug_renderer_info");
-    return {
-      renderer: debug
-        ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL)
-        : gl.getParameter(gl.RENDERER),
-      vendor: debug
-        ? gl.getParameter(debug.UNMASKED_VENDOR_WEBGL)
-        : gl.getParameter(gl.VENDOR),
-      width: canvas.width,
-      height: canvas.height,
-    };
-  });
+  const worker = page.workers()[0];
+  const gpu = worker
+    ? await worker.evaluate(() => {
+        const runtime = globalThis.portrait,
+          gl = runtime.gl;
+        const debug = gl.getExtension("WEBGL_debug_renderer_info");
+        return {
+          renderer: debug
+            ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL)
+            : gl.getParameter(gl.RENDERER),
+          vendor: debug
+            ? gl.getParameter(debug.UNMASKED_VENDOR_WEBGL)
+            : gl.getParameter(gl.VENDOR),
+          contextAttributes: gl.getContextAttributes(),
+          width: runtime.canvas.width,
+          height: runtime.canvas.height,
+          bufferBytes: runtime.bufferBytes,
+          geometries: runtime.renderer.info.memory.geometries,
+          programs: runtime.renderer.info.programs?.length,
+        };
+      })
+    : await page.getByTestId("portrait-canvas").evaluate((canvas) => {
+        const gl = canvas.getContext("webgl2"),
+          debug = gl.getExtension("WEBGL_debug_renderer_info");
+        return {
+          renderer: debug
+            ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL)
+            : gl.getParameter(gl.RENDERER),
+          vendor: debug
+            ? gl.getParameter(debug.UNMASKED_VENDOR_WEBGL)
+            : gl.getParameter(gl.VENDOR),
+          contextAttributes: gl.getContextAttributes(),
+          bufferBytes: Number(canvas.closest("figure").dataset.bufferBytes),
+          width: canvas.width,
+          height: canvas.height,
+        };
+      });
   const metrics = await portrait.evaluate(
     (element) =>
       new Promise((resolve) => {

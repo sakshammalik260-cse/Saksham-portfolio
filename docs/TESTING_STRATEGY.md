@@ -22,3 +22,7 @@ Measure production output with Lighthouse where available; record environment, s
 ## Phase 2 coverage
 
 Pillow checks deterministic processing, upright dimensions, grayscale, mask/landmark alpha and original preservation. Vitest covers seeded/prefix-stable sampling, finite/masked coordinates, rejected inputs, density tiers, spring settling and pointer mapping. Browser tests read actual rendered WebGL pixels, send trusted mobile touches, test native touch scrolling, reduced-motion changes, unsupported WebGL, image failure, context loss, pausing and disposal. Phase 1 checks remain intact. Capture script records screenshots and frame cadence; WebGL-enabled Lighthouse flags are required for animated-path measurements. Final actual outcomes and limitations are in PHASE_2_REPORT.md.
+
+## Phase 2.1 coverage
+
+All original cases are retained. Pixel assertions decode actual composited canvas PNGs rather than calling getContext on a transferred HTML canvas. Context-loss injection targets the owning worker GL context or main GL context. Additional cases verify device backend selection, buffer budgets, worker termination on preference change and interactive compatibility for unavailable/blocked workers. Test-only PNG decoding adds no production dependency. Profiling uses matched fresh browser contexts and serial audits; summaries distinguish Lighthouse simulation from real CDP 4x throttling, main heap from total memory, and submission cadence from GPU completion.

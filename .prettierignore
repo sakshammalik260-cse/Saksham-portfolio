@@ -10,3 +10,5 @@ assets
 public/images/portrait/processing.json
 
 docs/evidence/phase2/*.json
+
+docs/evidence/phase21/*.json

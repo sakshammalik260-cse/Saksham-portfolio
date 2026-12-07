@@ -1,0 +1,12 @@
+{
+  "sourceCommit": "4c039271362074edc7c5b964659893218e7ebb4c",
+  "count": 1024,
+  "seed": 260,
+  "format": "Float32 little-endian bytes; captured from unchanged Phase 3 worker target prefixes",
+  "hashes": {
+    "constellation": "b552cdeb24316ca14537663e7aa82ede738f0d745499a903196ad5fa5bf4766c",
+    "atmosphere": "6a684fb90634b4b82326a906928e1fedce559a724324d76d1a73f5d3bffba31d",
+    "wave": "38744f8db92a59e46596c29d1d91198181f451d351cb659c7924f02134dbd244",
+    "monogram": "bc76d923632473b4fe87a7c4feaaeb2be9b5618ebfe5ed72ab7fc10e10277ac5"
+  }
+}

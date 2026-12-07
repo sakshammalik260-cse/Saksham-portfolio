@@ -1,0 +1,260 @@
+{
+  "measuredAt": "2026-12-07T19:22:05.061Z",
+  "method": "Sequential A/B/A/B; one Chromium process; same 1440x1000 viewport; 5.5s after assembly; no concurrent renderers. Baseline is git archive 4c03927.",
+  "rounds": [
+    {
+      "label": "baseline",
+      "origin": "http://127.0.0.1:3001",
+      "samples": [
+        {
+          "fps": 57.05853418593212,
+          "count": 84000,
+          "frames": 152,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        },
+        {
+          "fps": 56.06373561522574,
+          "count": 84000,
+          "frames": 209,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        },
+        {
+          "fps": 60.00393468424157,
+          "count": 84000,
+          "frames": 270,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        },
+        {
+          "fps": 58,
+          "count": 84000,
+          "frames": 328,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        },
+        {
+          "fps": 59.020263623844215,
+          "count": 84000,
+          "frames": 388,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        }
+      ]
+    },
+    {
+      "label": "optimized",
+      "origin": "http://127.0.0.1:3000",
+      "samples": [
+        {
+          "fps": 17,
+          "count": 84000,
+          "frames": 125,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "gpuBufferBytes": 3360000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        },
+        {
+          "fps": 45.248868778280524,
+          "count": 84000,
+          "frames": 171,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "gpuBufferBytes": 3360000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        },
+        {
+          "fps": 20.95437660729594,
+          "count": 84000,
+          "frames": 193,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "gpuBufferBytes": 3360000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        },
+        {
+          "fps": 28.523654962132394,
+          "count": 84000,
+          "frames": 222,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "gpuBufferBytes": 3360000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        },
+        {
+          "fps": 60.00393468424157,
+          "count": 54600,
+          "frames": 283,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "gpuBufferBytes": 3360000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        }
+      ]
+    },
+    {
+      "label": "baseline",
+      "origin": "http://127.0.0.1:3001",
+      "samples": [
+        {
+          "fps": 57.05292150304936,
+          "count": 84000,
+          "frames": 163,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        },
+        {
+          "fps": 57,
+          "count": 84000,
+          "frames": 220,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        },
+        {
+          "fps": 58,
+          "count": 84000,
+          "frames": 278,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        },
+        {
+          "fps": 56.069250442652006,
+          "count": 84000,
+          "frames": 335,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        },
+        {
+          "fps": 9.836710603974028,
+          "count": 84000,
+          "frames": 345,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        }
+      ]
+    },
+    {
+      "label": "optimized",
+      "origin": "http://127.0.0.1:3000",
+      "samples": [
+        {
+          "fps": 32.90428723507211,
+          "count": 84000,
+          "frames": 109,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "gpuBufferBytes": 3360000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        },
+        {
+          "fps": 31.385581094802912,
+          "count": 84000,
+          "frames": 143,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "gpuBufferBytes": 3360000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        },
+        {
+          "fps": 29.510131811922083,
+          "count": 84000,
+          "frames": 173,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "gpuBufferBytes": 3360000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        },
+        {
+          "fps": 46.453111390690054,
+          "count": 54600,
+          "frames": 221,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "gpuBufferBytes": 3360000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        },
+        {
+          "fps": 35,
+          "count": 54600,
+          "frames": 256,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "gpuBufferBytes": 3360000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        }
+      ]
+    }
+  ]
+}

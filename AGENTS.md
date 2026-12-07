@@ -2,7 +2,7 @@
 
 ## Scope and review gates
 
-Design V1.0: FROM PARTICLES TO PURPOSE. Phase 3 is authorized on feat/scroll-particle-morphing: native-scroll synchronized portrait/cloud/constellation/atmosphere/wave/SM morphing. Preserve portrait interaction, mobile worker ownership and accessible HTML. Stop after its validated local commit and engineering/visual report. No Phase 4 nodes, project tilt, GitHub integration, resume updates, push, merge or deployment. Do not claim the mobile 90+ target passed unless repeat measurements support it.
+Design V1.0: FROM PARTICLES TO PURPOSE. Phase 3.1 performance stabilization is authorized on feat/scroll-particle-morphing against 4c03927. Preserve all six finalized forms, layout, interactions, native reversible scroll and mobile worker rendering. Use profiling evidence for targeted optimization; establish performance budgets. Preserve portrait interaction, mobile worker ownership and accessible HTML. Stop after its validated local commit and engineering/visual report. No Phase 4 nodes, project tilt, GitHub integration, resume updates, push, merge or deployment. Do not claim the mobile 90+ target passed unless repeat measurements support it.
 
 ## Product and design
 

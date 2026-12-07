@@ -1,5 +1,11 @@
 # Progress
 
+## 2026-12-08 - Phase 3.1
+
+Stabilization against 4c03927 preserves all six finalized forms, native reversible scrolling, portrait interaction, mobile worker architecture and fallback/design behavior. Native profiling supports five initial VBO uploads instead of nine (54.5% fewer bytes), cached later target uploads, atomic effective-size resize, a lighter stage-metadata import and unchanged-update suppression. CPU target generation stays eager and byte-identical; maximum all-form attribute residency is unchanged. Structural budgets and golden target fixtures are added.
+
+Final five-pair mobile Lighthouse median is 87 / TBT 528 ms versus fresh Phase 3 control 87 / 537 ms. The requested 88 / below-477 ms gates remain **open**; the small TBT difference is within substantial variation. Desktop median is 98 versus 97. Full validation, cadence, screenshots, traces and limitations are in PHASE_3_1_REPORT.md; future constraints are in PERFORMANCE_BUDGET.md. Stop at the validated local commit for engineering and visual approval. No Phase 4, push, merge or deployment.
+
 ## 2026-12-08 ? Phase 3
 
 Authorized on feat/scroll-particle-morphing from stable e22e478. One persistent particle canvas follows native scroll through portrait, bounded cloud, spherical constellation, atmosphere, wave and SM. Photo sampling/interaction, mobile worker ownership, adaptive quality and static fallback remain. Open source holds atmosphere; education holds wave. No Phase 4 nodes, tilt cards, GitHub integration, resume update, push, merge or deployment.

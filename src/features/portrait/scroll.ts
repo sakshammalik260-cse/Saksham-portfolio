@@ -1,5 +1,9 @@
-import { mapScrollToMorph, smoothMorph, frameCenterY } from "./morph";
-import { morphStages } from "./targets";
+import {
+  mapScrollToMorph,
+  smoothMorph,
+  frameCenterY,
+  morphStages,
+} from "./morph";
 import type { ViewportSize } from "./messages";
 
 interface Frame {
@@ -38,7 +42,10 @@ export function observeParticleScroll(
     height = 1,
     raf = 0,
     dirty = true,
-    disposed = false;
+    disposed = false,
+    lastScroll: number | undefined,
+    lastHidden: boolean | undefined,
+    lastTransform = "";
   let previousProgress = -1,
     previousVisible: boolean | undefined;
   const measure = () => {
@@ -47,10 +54,9 @@ export function observeParticleScroll(
       0,
       document.documentElement.scrollHeight - innerHeight,
     );
+    const sizeChanged = width !== r.width || height !== r.height;
     width = r.width;
     height = r.height;
-    surface.style.width = `${width}px`;
-    surface.style.height = `${height}px`;
     frames = [
       {
         scroll: Math.max(0, r.top + scrollY + r.height / 2 - innerHeight / 2),
@@ -81,12 +87,21 @@ export function observeParticleScroll(
             : Math.min(rect.width, (rect.height * width) / height),
       });
     }
+    // Read all layout first, then perform writes without forcing another layout.
+    if (sizeChanged) {
+      surface.style.width = `${width}px`;
+      surface.style.height = `${height}px`;
+    }
     callbacks.resize({ width, height, dpr: devicePixelRatio || 1 });
     dirty = false;
   };
   const update = () => {
     raf = 0;
     if (disposed) return;
+    if (!dirty && lastScroll === scrollY && lastHidden === document.hidden)
+      return;
+    lastScroll = scrollY;
+    lastHidden = document.hidden;
     if (dirty) measure();
     const mapped = mapScrollToMorph(scrollY, frames),
       a = frames[mapped.from]!,
@@ -95,7 +110,11 @@ export function observeParticleScroll(
       scale = (a.width + (b.width - a.width) * t) / width;
     const x = a.x + (b.x - a.x) * t - (width * scale) / 2,
       y = frameCenterY(a, b, mapped.fraction, scrollY) - (height * scale) / 2;
-    surface.style.transform = `translate3d(${x}px,${y}px,0) scale(${scale})`;
+    const transform = `translate3d(${x}px,${y}px,0) scale(${scale})`;
+    if (transform !== lastTransform) {
+      surface.style.transform = transform;
+      lastTransform = transform;
+    }
     if (previousProgress !== mapped.progress) {
       previousProgress = mapped.progress;
       host.dataset.progress = mapped.progress.toFixed(4);
@@ -110,7 +129,8 @@ export function observeParticleScroll(
     }
   };
   const schedule = () => {
-    if (!raf && !disposed) raf = requestAnimationFrame(update);
+    if (!raf && !disposed && !document.hidden)
+      raf = requestAnimationFrame(update);
   };
   const resize = () => {
     dirty = true;
@@ -119,9 +139,17 @@ export function observeParticleScroll(
   // Visibility must reconcile even while a browser suspends requestAnimationFrame.
   const visibility = () => {
     if (document.hidden) {
-      previousVisible = false;
-      callbacks.visible(false);
-    } else schedule();
+      cancelAnimationFrame(raf);
+      raf = 0;
+      lastHidden = true;
+      if (previousVisible !== false) {
+        previousVisible = false;
+        callbacks.visible(false);
+      }
+    } else {
+      lastHidden = true;
+      schedule();
+    }
   };
   const observer = new ResizeObserver(resize);
   observer.observe(document.getElementById("main")!);

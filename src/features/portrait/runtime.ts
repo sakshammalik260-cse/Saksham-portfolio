@@ -29,6 +29,7 @@ export interface RuntimeMetrics {
   width: number;
   height: number;
   progress: number;
+  gpuBufferBytes: number;
 }
 export interface RuntimeCallbacks {
   ready: (assembly: "assembling" | "complete") => void;
@@ -40,7 +41,23 @@ export interface RuntimeCallbacks {
 export class PortraitRuntime {
   readonly gl: WebGL2RenderingContext;
   readonly renderer: WebGLRenderer;
-  readonly bufferBytes: number;
+  private readonly ownedAttributes = new Set<BufferAttribute>();
+  private readonly uploadedAttributes = new Set<BufferAttribute>();
+  private readonly targetAttributes = new Map<number, BufferAttribute>();
+  private boundFrom = -1;
+  private boundTo = -1;
+  get bufferBytes() {
+    return [...this.ownedAttributes].reduce(
+      (sum, attribute) => sum + attribute.array.byteLength,
+      0,
+    );
+  }
+  get gpuBufferBytes() {
+    return [...this.uploadedAttributes].reduce(
+      (sum, attribute) => sum + attribute.array.byteLength,
+      0,
+    );
+  }
   private readonly geometry = new BufferGeometry();
   private readonly scene = new Scene();
   private readonly camera = new OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
@@ -49,6 +66,8 @@ export class PortraitRuntime {
     uTime: { value: 0 },
     uAssembly: { value: 0 },
     uMorph: { value: 0 },
+    uFrom: { value: 0 },
+    uTo: { value: 1 },
     uPointer: { value: new Vector2(4, 4) },
     uInteraction: { value: 0 },
     uRadius: { value: config.radius },
@@ -111,40 +130,26 @@ export class PortraitRuntime {
     performance.mark("portrait:targets-start");
     const targets = generateMorphTargets(cloud.count, config.seed);
     performance.measure("portrait:targets", "portrait:targets-start");
-    this.bufferBytes =
-      cloud.positions.byteLength +
-      cloud.dispersed.byteLength +
-      cloud.tones.byteLength +
-      cloud.sizes.byteLength +
-      cloud.seeds.byteLength +
-      Object.values(targets).reduce(
-        (sum, target) => sum + target.byteLength,
-        0,
-      );
-    this.geometry.setAttribute(
-      "aConstellation",
-      new BufferAttribute(targets.constellation, 3),
+    const own = (array: Float32Array, itemSize: number) => {
+      const attribute = new BufferAttribute(array, itemSize);
+      attribute.onUpload(() => this.uploadedAttributes.add(attribute));
+      this.ownedAttributes.add(attribute);
+      return attribute;
+    };
+    [
+      cloud.positions,
+      cloud.dispersed,
+      targets.constellation,
+      targets.atmosphere,
+      targets.wave,
+      targets.monogram,
+    ].forEach((array, index) =>
+      this.targetAttributes.set(index, own(array, 3)),
     );
-    this.geometry.setAttribute(
-      "aAtmosphere",
-      new BufferAttribute(targets.atmosphere, 3),
-    );
-    this.geometry.setAttribute("aWave", new BufferAttribute(targets.wave, 3));
-    this.geometry.setAttribute(
-      "aMonogram",
-      new BufferAttribute(targets.monogram, 3),
-    );
-    this.geometry.setAttribute(
-      "position",
-      new BufferAttribute(cloud.positions, 3),
-    );
-    this.geometry.setAttribute(
-      "aDispersed",
-      new BufferAttribute(cloud.dispersed, 3),
-    );
-    this.geometry.setAttribute("aTone", new BufferAttribute(cloud.tones, 2));
-    this.geometry.setAttribute("aSize", new BufferAttribute(cloud.sizes, 1));
-    this.geometry.setAttribute("aSeed", new BufferAttribute(cloud.seeds, 1));
+    this.geometry.setAttribute("aTone", own(cloud.tones, 2));
+    this.geometry.setAttribute("aSize", own(cloud.sizes, 1));
+    this.geometry.setAttribute("aSeed", own(cloud.seeds, 1));
+    this.bindTargets(0, 1);
     this.geometry.setDrawRange(0, this.count);
     this.material = new ShaderMaterial({
       uniforms: this.uniforms,
@@ -184,18 +189,24 @@ export class PortraitRuntime {
 
   resize(width: number, height: number, dpr: number) {
     if (this.disposed || width <= 0 || height <= 0) return;
-    this.width = width;
-    this.height = height;
-    this.dpr = Math.min(dpr, this.dprLimit);
-    const worldHeight = Math.max(2.2, (2.03 * height) / width);
-    this.camera.left = (-worldHeight * width) / height / 2;
-    this.camera.right = -this.camera.left;
-    this.camera.top = worldHeight / 2;
-    this.camera.bottom = -this.camera.top;
-    this.camera.updateProjectionMatrix();
-    this.renderer.setPixelRatio(this.dpr);
-    this.renderer.setSize(width, height, false);
-    this.uniforms.uDpr.value = this.dpr;
+    const nextDpr = Math.min(dpr, this.dprLimit);
+    if (
+      this.width !== width ||
+      this.height !== height ||
+      this.dpr !== nextDpr
+    ) {
+      this.width = width;
+      this.height = height;
+      this.dpr = nextDpr;
+      const worldHeight = Math.max(2.2, (2.03 * height) / width);
+      this.camera.left = (-worldHeight * width) / height / 2;
+      this.camera.right = -this.camera.left;
+      this.camera.top = worldHeight / 2;
+      this.camera.bottom = -this.camera.top;
+      this.camera.updateProjectionMatrix();
+      this.renderer.setDrawingBufferSize(width, height, this.dpr);
+      this.uniforms.uDpr.value = this.dpr;
+    }
     this.uniforms.uOpacity.value = Math.max(
       0.6,
       Math.min(2.1, (((width * height) / 300000) * 54000) / this.count),
@@ -217,8 +228,21 @@ export class PortraitRuntime {
     }
   }
 
+  private bindTargets(from: number, to: number) {
+    if (from === this.boundFrom && to === this.boundTo) return;
+    this.geometry.setAttribute("position", this.targetAttributes.get(from)!);
+    this.geometry.setAttribute("aTarget", this.targetAttributes.get(to)!);
+    this.uniforms.uFrom.value = from;
+    this.uniforms.uTo.value = to;
+    this.boundFrom = from;
+    this.boundTo = to;
+  }
+
   setScroll(progress: number) {
-    this.uniforms.uMorph.value = clampProgress(progress);
+    const bounded = clampProgress(progress);
+    const from = Math.min(4, Math.floor(bounded));
+    this.bindTargets(from, from + 1);
+    this.uniforms.uMorph.value = bounded;
     if (progress > 0.01) this.pointer.active = false;
   }
 
@@ -303,6 +327,7 @@ export class PortraitRuntime {
         drawCalls: this.renderer.info.render.calls,
         influence: this.influence.position,
         bufferBytes: this.bufferBytes,
+        gpuBufferBytes: this.gpuBufferBytes,
         width: this.canvas.width,
         height: this.canvas.height,
         progress: this.uniforms.uMorph.value,
@@ -340,7 +365,17 @@ export class PortraitRuntime {
     this.disposed = true;
     cancelAnimationFrame(this.frameId);
     this.canvas.removeEventListener("webglcontextlost", this.contextLost);
+    // Three disposes the attributes present on the geometry. Include cached,
+    // inactive targets too, then release their CPU references after disposal.
+    let index = 0;
+    for (const attribute of this.ownedAttributes)
+      this.geometry.setAttribute(`owned${index++}`, attribute);
     this.geometry.dispose();
+    for (const name of Object.keys(this.geometry.attributes))
+      this.geometry.deleteAttribute(name);
+    this.targetAttributes.clear();
+    this.ownedAttributes.clear();
+    this.uploadedAttributes.clear();
     this.material.dispose();
     this.renderer.dispose();
     this.renderer.forceContextLoss();

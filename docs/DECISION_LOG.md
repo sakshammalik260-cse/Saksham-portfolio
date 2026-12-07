@@ -1,5 +1,11 @@
 # Decision log
 
+## 2026-12-08 - Phase 3.1 stabilization
+
+User authorized performance work against 4c03927, retaining the finalized experience and stopping at a validated local commit. Native profiling found nine initial VBO uploads and redundant backbuffer dimension assignments. Use an active adjacent target pair with cached buffers and one effective-size resize, retaining one renderer/program/draw. Restore cached inactive attributes before geometry disposal so their VBOs are released. Keep CPU targets eager: generation already runs in the mobile worker, and there is no evidence justifying moving cold generation into scroll-time work. This is a deliberate distinction between deferred GPU residency and deferred CPU generation.
+
+Move stage metadata out of the generator dependency graph; suppress unchanged control/style updates and hidden-page RAF. No dependency, density, timing, target coordinates or design change. Five paired mobile audits remain below the requested performance gate despite structural savings; do not substitute an isolated passing run or historical baseline. Full evidence, remaining bottlenecks and acceptance status are in PHASE_3_1_REPORT.md. PERFORMANCE_BUDGET.md makes the resource and lab gates explicit for future phases.
+
 ## Phase 3 — native-scroll morphing
 
 User explicitly authorized Phase 3 after stable e22e478, superseding the old stop gate. Existing feat/scroll-particle-morphing branch verified at that exact stable HEAD before edits. Extend the common runtime; retain worker/main ownership, photo sampler, original assets and quality tiers. No GSAP/Lenis is needed for absolute section interpolation; passive native scroll preserves keyboard, anchors and touch behavior without another dependency or frame loop.

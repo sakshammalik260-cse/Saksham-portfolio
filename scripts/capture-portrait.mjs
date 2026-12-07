@@ -43,6 +43,7 @@ for (const mobile of [false, true]) {
           width: runtime.canvas.width,
           height: runtime.canvas.height,
           bufferBytes: runtime.bufferBytes,
+          gpuBufferBytes: runtime.gpuBufferBytes,
           geometries: runtime.renderer.info.memory.geometries,
           programs: runtime.renderer.info.programs?.length,
         };
@@ -58,7 +59,14 @@ for (const mobile of [false, true]) {
             ? gl.getParameter(debug.UNMASKED_VENDOR_WEBGL)
             : gl.getParameter(gl.VENDOR),
           contextAttributes: gl.getContextAttributes(),
-          bufferBytes: Number(canvas.closest("figure").dataset.bufferBytes),
+          bufferBytes: Number(
+            document.querySelector('[data-testid="particle-portrait"]').dataset
+              .bufferBytes,
+          ),
+          gpuBufferBytes: Number(
+            document.querySelector('[data-testid="particle-portrait"]').dataset
+              .gpuBufferBytes,
+          ),
           width: canvas.width,
           height: canvas.height,
         };

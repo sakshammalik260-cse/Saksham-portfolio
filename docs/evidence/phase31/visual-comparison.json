@@ -1,0 +1,204 @@
+{
+  "method": "Same Chromium/SwiftShader, viewports/DPR/counts; diagnostic GL uniforms freeze time=5, assembly=1 and interaction=0 in both versions. Production code has no freeze hook. Cropped visible canvas region includes intentional HTML occlusion.",
+  "baseline": "4c03927",
+  "results": [
+    {
+      "device": "desktop",
+      "progress": 0,
+      "width": 576,
+      "height": 587,
+      "luminanceMAE": 0,
+      "changedOver3Fraction": 0,
+      "maxDelta": 0
+    },
+    {
+      "device": "desktop",
+      "progress": 0.5,
+      "width": 459,
+      "height": 468,
+      "luminanceMAE": 0,
+      "changedOver3Fraction": 0,
+      "maxDelta": 0
+    },
+    {
+      "device": "desktop",
+      "progress": 1,
+      "width": 343,
+      "height": 350,
+      "luminanceMAE": 0,
+      "changedOver3Fraction": 0,
+      "maxDelta": 0
+    },
+    {
+      "device": "desktop",
+      "progress": 1.5,
+      "width": 343,
+      "height": 350,
+      "luminanceMAE": 0,
+      "changedOver3Fraction": 0,
+      "maxDelta": 0
+    },
+    {
+      "device": "desktop",
+      "progress": 2,
+      "width": 343,
+      "height": 350,
+      "luminanceMAE": 0,
+      "changedOver3Fraction": 0,
+      "maxDelta": 0
+    },
+    {
+      "device": "desktop",
+      "progress": 2.5,
+      "width": 818,
+      "height": 818,
+      "luminanceMAE": 0,
+      "changedOver3Fraction": 0,
+      "maxDelta": 0
+    },
+    {
+      "device": "desktop",
+      "progress": 3,
+      "width": 1296,
+      "height": 1000,
+      "luminanceMAE": 0,
+      "changedOver3Fraction": 0,
+      "maxDelta": 0
+    },
+    {
+      "device": "desktop",
+      "progress": 3.5,
+      "width": 819,
+      "height": 819,
+      "luminanceMAE": 0,
+      "changedOver3Fraction": 0,
+      "maxDelta": 0
+    },
+    {
+      "device": "desktop",
+      "progress": 4,
+      "width": 343,
+      "height": 350,
+      "luminanceMAE": 0,
+      "changedOver3Fraction": 0,
+      "maxDelta": 0
+    },
+    {
+      "device": "desktop",
+      "progress": 4.5,
+      "width": 343,
+      "height": 350,
+      "luminanceMAE": 0,
+      "changedOver3Fraction": 0,
+      "maxDelta": 0
+    },
+    {
+      "device": "desktop",
+      "progress": 5,
+      "width": 343,
+      "height": 350,
+      "luminanceMAE": 0.00004997917534360683,
+      "changedOver3Fraction": 0,
+      "maxDelta": 2
+    },
+    {
+      "device": "mobile",
+      "progress": 0,
+      "width": 919,
+      "height": 885,
+      "luminanceMAE": 0,
+      "changedOver3Fraction": 0,
+      "maxDelta": 0
+    },
+    {
+      "device": "mobile",
+      "progress": 0.5,
+      "width": 785,
+      "height": 756,
+      "luminanceMAE": 0,
+      "changedOver3Fraction": 0,
+      "maxDelta": 0
+    },
+    {
+      "device": "mobile",
+      "progress": 1,
+      "width": 651,
+      "height": 630,
+      "luminanceMAE": 0,
+      "changedOver3Fraction": 0,
+      "maxDelta": 0
+    },
+    {
+      "device": "mobile",
+      "progress": 1.5,
+      "width": 651,
+      "height": 630,
+      "luminanceMAE": 0,
+      "changedOver3Fraction": 0,
+      "maxDelta": 0
+    },
+    {
+      "device": "mobile",
+      "progress": 2,
+      "width": 651,
+      "height": 630,
+      "luminanceMAE": 0,
+      "changedOver3Fraction": 0,
+      "maxDelta": 0
+    },
+    {
+      "device": "mobile",
+      "progress": 2.5,
+      "width": 785,
+      "height": 759,
+      "luminanceMAE": 0,
+      "changedOver3Fraction": 0,
+      "maxDelta": 0
+    },
+    {
+      "device": "mobile",
+      "progress": 3,
+      "width": 921,
+      "height": 887,
+      "luminanceMAE": 0,
+      "changedOver3Fraction": 0,
+      "maxDelta": 0
+    },
+    {
+      "device": "mobile",
+      "progress": 3.5,
+      "width": 785,
+      "height": 759,
+      "luminanceMAE": 0,
+      "changedOver3Fraction": 0,
+      "maxDelta": 0
+    },
+    {
+      "device": "mobile",
+      "progress": 4,
+      "width": 651,
+      "height": 630,
+      "luminanceMAE": 0,
+      "changedOver3Fraction": 0,
+      "maxDelta": 0
+    },
+    {
+      "device": "mobile",
+      "progress": 4.5,
+      "width": 651,
+      "height": 630,
+      "luminanceMAE": 0,
+      "changedOver3Fraction": 0,
+      "maxDelta": 0
+    },
+    {
+      "device": "mobile",
+      "progress": 5,
+      "width": 651,
+      "height": 630,
+      "luminanceMAE": 0.00002682076414795309,
+      "changedOver3Fraction": 0.0000024382512861775535,
+      "maxDelta": 4
+    }
+  ]
+}

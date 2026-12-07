@@ -46,6 +46,8 @@ export async function mountPortrait(
   const removers: (() => void)[] = [];
   let cleanupScroll = () => {};
   let visible = false;
+  let previousSize: ViewportSize | undefined;
+  let previousProgress = 0;
   const send = (command: PortraitCommand) => {
     if (!disposed) worker.postMessage(command);
   };
@@ -99,6 +101,7 @@ export async function mountPortrait(
       host.dataset.drawCalls = String(m.drawCalls);
       host.dataset.influence = m.influence.toFixed(3);
       host.dataset.bufferBytes = String(m.bufferBytes);
+      host.dataset.gpuBufferBytes = String(m.gpuBufferBytes);
       host.dataset.renderedProgress = m.progress.toFixed(4);
       host.dispatchEvent(new CustomEvent("portrait:metrics", { detail: m }));
     }
@@ -167,6 +170,8 @@ export async function mountPortrait(
   host.dataset.backend = "worker";
   try {
     const offscreen = canvas.transferControlToOffscreen();
+    const initialSize = size();
+    previousSize = initialSize;
     worker.postMessage(
       {
         type: "init",
@@ -174,14 +179,29 @@ export async function mountPortrait(
         blob,
         count,
         seed: portraitConfig.seed,
-        size: size(),
+        size: initialSize,
         visible: visible && !document.hidden,
       } satisfies PortraitCommand,
       [offscreen],
     );
     cleanupScroll = observeParticleScroll(host, surface, {
-      scroll: (progress) => send({ type: "scroll", progress }),
-      resize: (size) => send({ type: "resize", size }),
+      scroll: (progress) => {
+        if (progress !== previousProgress) {
+          previousProgress = progress;
+          send({ type: "scroll", progress });
+        }
+      },
+      resize: (size) => {
+        if (
+          !previousSize ||
+          size.width !== previousSize.width ||
+          size.height !== previousSize.height ||
+          size.dpr !== previousSize.dpr
+        ) {
+          previousSize = size;
+          send({ type: "resize", size });
+        }
+      },
       visible: (value) => {
         visible = value;
         host.dataset.running = String(value);

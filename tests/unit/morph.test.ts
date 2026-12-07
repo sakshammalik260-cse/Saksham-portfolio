@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import golden from "../fixtures/morph-targets.sha256.json";
 import { describe, expect, it } from "vitest";
 import {
   generateMorphTargets,
@@ -12,6 +14,16 @@ import {
 } from "../../src/features/portrait/morph";
 
 describe("morph target contract", () => {
+  it("preserves exact Phase 3 coordinate bytes for every later target", () => {
+    const targets = generateMorphTargets(golden.count, golden.seed);
+    for (const key of Object.keys(targets) as (keyof typeof targets)[]) {
+      expect(
+        createHash("sha256")
+          .update(Buffer.from(targets[key].buffer))
+          .digest("hex"),
+      ).toBe(golden.hashes[key]);
+    }
+  });
   it("generates deterministic, seed-specific, prefix-stable targets", () => {
     const small = generateMorphTargets(64, 260),
       large = generateMorphTargets(1000, 260);

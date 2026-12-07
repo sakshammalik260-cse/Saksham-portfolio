@@ -1,5 +1,9 @@
 # Testing strategy
 
+## Phase 3.1 additions
+
+Keep all prior cases. Golden SHA-256 fixtures captured before optimization verify the four generated target arrays byte-for-byte. Browser tests verify five active attributes, initial versus all-form GPU buffer budgets, reverse-visit buffer reuse, unchanged-event suppression and release of cached inactive buffers. Native WebGL probes count actual submissions; known buffer storage is not full VRAM. Compare fixed-pose endpoint/midpoint screenshots against the exact Phase 3 build, with test-only uniform hooks applied to both versions. Lighthouse audits remain unmodified production behavior. Use the protocol and gates in PERFORMANCE_BUDGET.md; executed outcomes belong in PHASE_3_1_REPORT.md.
+
 ## Phase 1 implemented checks
 
 - TypeScript strict/noUncheckedIndexedAccess and Next generated route types.

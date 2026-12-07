@@ -4,7 +4,7 @@
 
 A cinematic monochrome developer portfolio for Saksham Malik. Phase 3 extends the photograph-based GPU portrait into native-scroll synchronized cloud, constellation, atmosphere, wave and SM forms. Hero interaction, adaptive quality, mobile OffscreenCanvas rendering and static fallbacks remain. Clickable skill nodes, interactive project cards, live GitHub integration and an approved downloadable resume are **not implemented**.
 
-Engineering report, screenshots, performance evidence and limitations: [Phase 3 report](docs/PHASE_3_REPORT.md).
+Current engineering report, screenshots, performance evidence and limitations: [Phase 3.1 report](docs/PHASE_3_1_REPORT.md). The [Phase 3 report](docs/PHASE_3_REPORT.md) records the original feature implementation. Future phases follow the [performance budget](docs/PERFORMANCE_BUDGET.md).
 
 ## Local development
 

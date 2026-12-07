@@ -55,6 +55,142 @@ const difference = (a: number[], b: number[]) =>
   a.reduce((sum, value, i) => sum + Math.abs(value - b[i]!), 0) / a.length;
 const stages = ["hero", "about", "skills", "work", "experience", "contact"];
 
+test("GPU residency, cached uploads and no-op updates stay within budget", async ({
+  page,
+  isMobile,
+}) => {
+  test.setTimeout(60000);
+  await page.addInitScript(() => {
+    const stats = {
+      created: 0,
+      deleted: 0,
+      resets: 0,
+      resizeMessages: 0,
+      mutations: 0,
+    };
+    (globalThis as unknown as { __bufferStats: typeof stats }).__bufferStats =
+      stats;
+    const prototype = WebGL2RenderingContext.prototype;
+    const create = prototype.createBuffer,
+      remove = prototype.deleteBuffer;
+    prototype.createBuffer = function () {
+      stats.created++;
+      return create.call(this);
+    };
+    prototype.deleteBuffer = function (buffer) {
+      stats.deleted++;
+      return remove.call(this, buffer);
+    };
+    for (const name of ["width", "height"] as const) {
+      const descriptor = Object.getOwnPropertyDescriptor(
+        HTMLCanvasElement.prototype,
+        name,
+      )!;
+      Object.defineProperty(HTMLCanvasElement.prototype, name, {
+        ...descriptor,
+        set(value: number) {
+          stats.resets++;
+          descriptor.set!.call(this, value);
+        },
+      });
+    }
+    const send = Worker.prototype.postMessage;
+    Worker.prototype.postMessage = function (
+      message: unknown,
+      ...args: unknown[]
+    ) {
+      if ((message as { type: string }).type === "resize")
+        stats.resizeMessages++;
+      return Reflect.apply(send, this, [message, ...args]);
+    };
+  });
+  await page.goto("/");
+  const host = page.getByTestId("particle-portrait");
+  await host.scrollIntoViewIfNeeded();
+  await expect(host).toHaveAttribute("data-assembly", "complete", {
+    timeout: 20000,
+  });
+  const count = Number(await host.getAttribute("data-count"));
+  await expect
+    .poll(async () => Number(await host.getAttribute("data-gpu-buffer-bytes")))
+    .toBe(count * 40);
+  const worker = page.workers()[0];
+  const activeAttributes = worker
+    ? await worker.evaluate(() => {
+        const gl = (
+          globalThis as unknown as { portrait: { gl: WebGL2RenderingContext } }
+        ).portrait.gl;
+        return gl.getProgramParameter(
+          gl.getParameter(gl.CURRENT_PROGRAM),
+          gl.ACTIVE_ATTRIBUTES,
+        );
+      })
+    : await page
+        .getByTestId("portrait-canvas")
+        .evaluate((canvas: HTMLCanvasElement) => {
+          const gl = canvas.getContext("webgl2")!;
+          return gl.getProgramParameter(
+            gl.getParameter(gl.CURRENT_PROGRAM),
+            gl.ACTIVE_ATTRIBUTES,
+          );
+        });
+  expect(activeAttributes).toBe(5);
+  for (let i = 1; i <= 5; i++) {
+    await seek(page, stages[i]!);
+    await expect
+      .poll(async () =>
+        Math.abs(Number(await host.getAttribute("data-rendered-progress")) - i),
+      )
+      .toBeLessThan(0.02);
+  }
+  await expect
+    .poll(async () => Number(await host.getAttribute("data-gpu-buffer-bytes")))
+    .toBe(count * 88);
+  for (let i = 4; i >= 0; i--) {
+    await seek(page, stages[i]!);
+    await expect
+      .poll(async () =>
+        Math.abs(Number(await host.getAttribute("data-rendered-progress")) - i),
+      )
+      .toBeLessThan(0.02);
+  }
+  const read = () =>
+    page.evaluate(
+      () =>
+        (globalThis as unknown as { __bufferStats: Record<string, number> })
+          .__bufferStats,
+    );
+  const before = await read();
+  if (!isMobile) expect(before.created).toBe(9);
+  await page.evaluate(() => {
+    const stats = (
+      globalThis as unknown as { __bufferStats: { mutations: number } }
+    ).__bufferStats;
+    new MutationObserver((records) => {
+      stats.mutations += records.length;
+    }).observe(document.getElementById("particle-surface")!, {
+      attributes: true,
+      attributeFilter: ["style"],
+    });
+    for (let i = 0; i < 10; i++) {
+      dispatchEvent(new Event("scroll"));
+      dispatchEvent(new Event("resize"));
+    }
+  });
+  await page.waitForTimeout(100);
+  const after = await read();
+  expect(after.resets).toBe(before.resets);
+  expect(after.resizeMessages).toBe(before.resizeMessages);
+  expect(after.mutations).toBe(0);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.getByTestId("portrait-canvas")).toHaveCount(0);
+  if (!isMobile) {
+    const disposed = await read();
+    expect(disposed.deleted).toBe(disposed.created);
+  }
+  await expect.poll(() => page.workers().length).toBe(0);
+});
+
 test("mid-transition particles remain visible through long content", async ({
   page,
 }) => {

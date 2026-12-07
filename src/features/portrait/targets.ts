@@ -1,14 +1,5 @@
 import { seededRandom } from "./sampling";
 
-export const morphStages = [
-  "PORTRAIT",
-  "DISPERSED",
-  "CONSTELLATION",
-  "ATMOSPHERE",
-  "WAVE",
-  "MONOGRAM",
-] as const;
-export type MorphStage = (typeof morphStages)[number];
 export interface MorphTargets {
   constellation: Float32Array;
   atmosphere: Float32Array;

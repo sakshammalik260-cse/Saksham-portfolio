@@ -1,3 +1,13 @@
+export const morphStages = [
+  "PORTRAIT",
+  "DISPERSED",
+  "CONSTELLATION",
+  "ATMOSPHERE",
+  "WAVE",
+  "MONOGRAM",
+] as const;
+export type MorphStage = (typeof morphStages)[number];
+
 export const clampProgress = (value: number) =>
   Number.isFinite(value) ? Math.max(0, Math.min(5, value)) : 0;
 export const smoothMorph = (t: number) => {

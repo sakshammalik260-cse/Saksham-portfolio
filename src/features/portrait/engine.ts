@@ -74,6 +74,7 @@ export async function mountPortrait(
         host.dataset.drawCalls = String(m.drawCalls);
         host.dataset.influence = m.influence.toFixed(3);
         host.dataset.bufferBytes = String(m.bufferBytes);
+        host.dataset.gpuBufferBytes = String(m.gpuBufferBytes);
         host.dataset.renderedProgress = m.progress.toFixed(4);
         host.dispatchEvent(new CustomEvent("portrait:metrics", { detail: m }));
       },

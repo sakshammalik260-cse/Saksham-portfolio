@@ -1,5 +1,10 @@
 import { chooseParticleCount, portraitConfig } from "./config";
 import { pointerToWorld } from "./interaction";
+import {
+  observeParticleScroll,
+  particleSurface,
+  setSceneActive,
+} from "./scroll";
 import type { PortraitCommand, PortraitEvent, ViewportSize } from "./messages";
 
 export async function mountPortrait(
@@ -16,7 +21,7 @@ export async function mountPortrait(
     const { mountPortrait: legacy } = await import("./engine");
     return legacy(host, signal);
   }
-  const surface = host.querySelector<HTMLElement>(".portrait-renderer");
+  const surface = particleSurface();
   if (!surface || signal.aborted) return () => {};
   performance.mark("portrait:startup");
   const response = await fetch("/images/portrait/portrait-map.png", { signal });
@@ -39,14 +44,16 @@ export async function mountPortrait(
   let firstFrame = false;
   let termination: ReturnType<typeof setTimeout> | undefined;
   const removers: (() => void)[] = [];
+  let cleanupScroll = () => {};
+  let visible = false;
   const send = (command: PortraitCommand) => {
     if (!disposed) worker.postMessage(command);
   };
   const dispose = () => {
     if (disposed) return;
     disposed = true;
-    resizeObserver.disconnect();
-    intersectionObserver.disconnect();
+    cleanupScroll();
+    setSceneActive(false);
     for (const remove of removers) remove();
     clearTimeout(startupTimeout);
     worker.postMessage({ type: "dispose" } satisfies PortraitCommand);
@@ -82,6 +89,7 @@ export async function mountPortrait(
       }
       host.dataset.status = visible && !document.hidden ? "ready" : "paused";
       host.dataset.assembly = data.assembly;
+      setSceneActive(true);
     }
     if (data.type === "metrics" && host.dataset.running === "true") {
       const m = data.metrics;
@@ -91,6 +99,7 @@ export async function mountPortrait(
       host.dataset.drawCalls = String(m.drawCalls);
       host.dataset.influence = m.influence.toFixed(3);
       host.dataset.bufferBytes = String(m.bufferBytes);
+      host.dataset.renderedProgress = m.progress.toFixed(4);
       host.dispatchEvent(new CustomEvent("portrait:metrics", { detail: m }));
     }
     if (data.type === "timings") clearTimeout(startupTimeout);
@@ -106,31 +115,11 @@ export async function mountPortrait(
     if (data.type === "failure") fail(data.reason);
   };
   const size = (): ViewportSize => {
-    const { width, height } = surface.getBoundingClientRect();
+    const { width, height } = host
+      .querySelector<HTMLElement>(".portrait-anchor")!
+      .getBoundingClientRect();
     return { width, height, dpr: devicePixelRatio || 1 };
   };
-  const resizeObserver = new ResizeObserver(() =>
-    send({ type: "resize", size: size() }),
-  );
-  const rect = surface.getBoundingClientRect();
-  let visible = rect.bottom > 0 && rect.top < innerHeight;
-  const reconcile = () => {
-    if (disposed) return;
-    const running = visible && !document.hidden;
-    host.dataset.running = String(running);
-    if (!running && host.dataset.status === "ready")
-      host.dataset.status = "paused";
-    if (running && host.dataset.status === "paused")
-      host.dataset.status = "ready";
-    send({ type: "visible", visible: running });
-  };
-  const intersectionObserver = new IntersectionObserver(
-    (entries) => {
-      visible = Boolean(entries[0]?.isIntersecting);
-      reconcile();
-    },
-    { threshold: 0.01 },
-  );
   const listen = <K extends keyof HTMLElementEventMap>(
     name: K,
     handler: (event: HTMLElementEventMap[K]) => void,
@@ -139,6 +128,7 @@ export async function mountPortrait(
     removers.push(() => host.removeEventListener(name, handler));
   };
   const move = (event: PointerEvent) => {
+    if (Number(host.dataset.progress || 0) > 0.01) return;
     const r = surface.getBoundingClientRect(),
       worldHeight = Math.max(2.2, (2.03 * r.height) / r.width);
     const [x, y] = pointerToWorld(
@@ -162,10 +152,6 @@ export async function mountPortrait(
   listen("pointerup", (event) => {
     if (event.pointerType !== "mouse") leave();
   });
-  document.addEventListener("visibilitychange", reconcile);
-  removers.push(() =>
-    document.removeEventListener("visibilitychange", reconcile),
-  );
   signal.addEventListener("abort", dispose, { once: true });
   removers.push(() => signal.removeEventListener("abort", dispose));
   surface.appendChild(canvas);
@@ -193,9 +179,16 @@ export async function mountPortrait(
       } satisfies PortraitCommand,
       [offscreen],
     );
-    resizeObserver.observe(surface);
-    intersectionObserver.observe(surface);
-    reconcile();
+    cleanupScroll = observeParticleScroll(host, surface, {
+      scroll: (progress) => send({ type: "scroll", progress }),
+      resize: (size) => send({ type: "resize", size }),
+      visible: (value) => {
+        visible = value;
+        host.dataset.running = String(value);
+        if (firstFrame) host.dataset.status = value ? "ready" : "paused";
+        send({ type: "visible", visible: value });
+      },
+    });
   } catch {
     fail("initialization");
   }

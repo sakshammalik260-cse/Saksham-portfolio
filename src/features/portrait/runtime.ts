@@ -12,6 +12,8 @@ import {
 import { portraitConfig as config, lowerParticleCount } from "./config";
 import { stepSpring, type SpringValue } from "./interaction";
 import type { ParticleCloud } from "./sampling";
+import { generateMorphTargets } from "./targets";
+import { clampProgress } from "./morph";
 import {
   portraitFragmentShader,
   portraitVertexShader,
@@ -26,6 +28,7 @@ export interface RuntimeMetrics {
   bufferBytes: number;
   width: number;
   height: number;
+  progress: number;
 }
 export interface RuntimeCallbacks {
   ready: (assembly: "assembling" | "complete") => void;
@@ -45,6 +48,7 @@ export class PortraitRuntime {
   private readonly uniforms = {
     uTime: { value: 0 },
     uAssembly: { value: 0 },
+    uMorph: { value: 0 },
     uPointer: { value: new Vector2(4, 4) },
     uInteraction: { value: 0 },
     uRadius: { value: config.radius },
@@ -104,12 +108,32 @@ export class PortraitRuntime {
     performance.measure("portrait:three-constructor", "portrait:native-ready");
     performance.measure("portrait:context", "portrait:init");
     this.count = cloud.count;
+    performance.mark("portrait:targets-start");
+    const targets = generateMorphTargets(cloud.count, config.seed);
+    performance.measure("portrait:targets", "portrait:targets-start");
     this.bufferBytes =
       cloud.positions.byteLength +
       cloud.dispersed.byteLength +
       cloud.tones.byteLength +
       cloud.sizes.byteLength +
-      cloud.seeds.byteLength;
+      cloud.seeds.byteLength +
+      Object.values(targets).reduce(
+        (sum, target) => sum + target.byteLength,
+        0,
+      );
+    this.geometry.setAttribute(
+      "aConstellation",
+      new BufferAttribute(targets.constellation, 3),
+    );
+    this.geometry.setAttribute(
+      "aAtmosphere",
+      new BufferAttribute(targets.atmosphere, 3),
+    );
+    this.geometry.setAttribute("aWave", new BufferAttribute(targets.wave, 3));
+    this.geometry.setAttribute(
+      "aMonogram",
+      new BufferAttribute(targets.monogram, 3),
+    );
     this.geometry.setAttribute(
       "position",
       new BufferAttribute(cloud.positions, 3),
@@ -191,6 +215,11 @@ export class PortraitRuntime {
       this.ySpring = { position: y, velocity: 0 };
       this.pointer.initialized = true;
     }
+  }
+
+  setScroll(progress: number) {
+    this.uniforms.uMorph.value = clampProgress(progress);
+    if (progress > 0.01) this.pointer.active = false;
   }
 
   setVisible(visible: boolean) {
@@ -276,6 +305,7 @@ export class PortraitRuntime {
         bufferBytes: this.bufferBytes,
         width: this.canvas.width,
         height: this.canvas.height,
+        progress: this.uniforms.uMorph.value,
       });
       this.slowWindows =
         this.elapsed > 3 && fps < 35 ? this.slowWindows + 1 : 0;

@@ -1,5 +1,11 @@
 # Progress
 
+## 2026-12-08 ? Phase 3
+
+Authorized on feat/scroll-particle-morphing from stable e22e478. One persistent particle canvas follows native scroll through portrait, bounded cloud, spherical constellation, atmosphere, wave and SM. Photo sampling/interaction, mobile worker ownership, adaptive quality and static fallback remain. Open source holds atmosphere; education holds wave. No Phase 4 nodes, tilt cards, GitHub integration, resume update, push, merge or deployment.
+
+Final validation: types/lint/format/build PASS, 22 unit tests PASS, 33 browser tests PASS with 1 intentional skip, portrait-processing test and frozen/offline install PASS. Final Lighthouse: mobile 85/81/84 (median 84 versus fresh 88), desktop 94/98; CLS 0. Mobile startup performance acceptance remains open. All-stage screenshots, recordings, matched cadence results and regression investigation are recorded in PHASE_3_REPORT.md. Stop after its validated local commit for engineering and visual approval.
+
 ## 2026-12-07 — Phase 2.1
 
 Mobile OffscreenCanvas rendering and a server-rendered fallback reduce startup blocking while preserving the source assets, shader, sampler, particle counts and design CSS. Desktop/compatibility retain interactive main-thread rendering. No Phase 3, push or deployment.

@@ -11,6 +11,7 @@ const scope = globalThis as unknown as {
 let disposed = false;
 let latestSize: ViewportSize | undefined;
 let latestVisible: boolean | undefined;
+let latestProgress = 0;
 let latestPointer: { x: number; y: number; active: boolean } | undefined;
 scope.onmessage = async ({ data }) => {
   if (data.type === "dispose") {
@@ -50,6 +51,7 @@ scope.onmessage = async ({ data }) => {
       scope.portrait = portrait;
       portrait.resize(latestSize.width, latestSize.height, latestSize.dpr);
       portrait.setVisible(latestVisible);
+      portrait.setScroll(latestProgress);
       if (latestPointer)
         portrait.move(latestPointer.x, latestPointer.y, latestPointer.active);
       await portrait.initialize();
@@ -77,6 +79,7 @@ scope.onmessage = async ({ data }) => {
   }
   if (data.type === "resize") latestSize = data.size;
   if (data.type === "visible") latestVisible = data.visible;
+  if (data.type === "scroll") latestProgress = data.progress;
   if (data.type === "pointer") latestPointer = data;
   const portrait = scope.portrait;
   if (!portrait) return;
@@ -84,4 +87,5 @@ scope.onmessage = async ({ data }) => {
     portrait.resize(data.size.width, data.size.height, data.size.dpr);
   if (data.type === "pointer") portrait.move(data.x, data.y, data.active);
   if (data.type === "visible") portrait.setVisible(data.visible);
+  if (data.type === "scroll") portrait.setScroll(data.progress);
 };

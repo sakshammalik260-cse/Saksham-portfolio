@@ -24,4 +24,4 @@ Maximum page width 1680px. Desktop hero is two columns; mobile stacks at 600px. 
 
 ## Motion
 
-Phase 2 implements only portrait assembly, repulsion and subtle idle motion. Future supporting motion is restrained and subordinate to the four signature systems. Reduced-motion rules disable animation and transitions. No hover-only content or skill percentages. The portrait uses black, small silver/white points and a processed grayscale fallback. Unrelated section styling is unchanged.
+Phase 3 adds native-scroll morphing through portrait, cloud, sphere, atmosphere, wave and SM. Decorative slots occupy the editorial column or a separate mobile row; a faint atmospheric underlay supports Work. Future supporting motion is restrained and subordinate to the four signature systems. Reduced-motion rules disable animation and transitions. No hover-only content or skill percentages. The portrait uses black, small silver/white points and a processed grayscale fallback. Palette, typography and public content are preserved. No clickable nodes or project tilt yet.

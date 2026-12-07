@@ -203,14 +203,54 @@ h1 > span {
   height: min(65vh, 680px);
   position: relative;
   margin: 0;
-  background: var(--color-black);
-  isolation: isolate;
   touch-action: pan-y;
+}
+.portrait-anchor {
+  position: absolute;
+  inset: 1.9rem 0 2rem;
+}
+.particle-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+}
+.particle-layer[data-active="true"] {
+  opacity: 1;
 }
 .portrait-renderer {
   position: absolute;
-  inset: 1.9rem 0 2rem;
-  opacity: 0;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.hero,
+.section,
+.site-header,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+.hero-copy,
+.hero-kicker,
+.hero-bottom,
+.section-body,
+.section-label {
+  background: var(--color-black);
+}
+.section-aside {
+  min-width: 0;
+}
+#work .section-body,
+#open-source .section-body {
+  background: transparent;
+}
+.morph-slot {
+  height: clamp(240px, 25vw, 350px);
+  margin-top: 3rem;
 }
 .portrait-renderer canvas {
   width: 100%;
@@ -224,10 +264,6 @@ h1 > span {
   height: calc(100% - 3.9rem);
   object-fit: contain;
   padding: 4% 5%;
-}
-.portrait-space[data-status="ready"] .portrait-renderer,
-.portrait-space[data-status="paused"] .portrait-renderer {
-  opacity: 1;
 }
 .portrait-space[data-status="ready"] .portrait-fallback,
 .portrait-space[data-status="paused"] .portrait-fallback {
@@ -416,6 +452,10 @@ h1 > span {
   }
 }
 @media (max-width: 900px) {
+  .section-body {
+    /* Even a white particle is dimmed below #393939 behind readable copy. */
+    background: rgb(0 0 0 / 78%);
+  }
   .header-note {
     display: none;
   }

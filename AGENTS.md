@@ -2,7 +2,7 @@
 
 ## Scope and review gates
 
-Design V1.0: FROM PARTICLES TO PURPOSE. Phase 2.1 is authorized: evidence-based particle-engine performance optimization with appearance, sampling, animation and design preserved. Stop after its validated local commit and engineering report. No Phase 3, public deployment, push or external-repository changes. Do not claim the mobile 90+ target passed unless repeat measurements support it.
+Design V1.0: FROM PARTICLES TO PURPOSE. Phase 3 is authorized on feat/scroll-particle-morphing: native-scroll synchronized portrait/cloud/constellation/atmosphere/wave/SM morphing. Preserve portrait interaction, mobile worker ownership and accessible HTML. Stop after its validated local commit and engineering/visual report. No Phase 4 nodes, project tilt, GitHub integration, resume updates, push, merge or deployment. Do not claim the mobile 90+ target passed unless repeat measurements support it.
 
 ## Product and design
 
@@ -28,4 +28,4 @@ Preserve assets/portrait.jpg byte-for-byte. Use scripts/prepare_portrait.py with
 
 ## Phase 2.1 execution boundaries
 
-Server figure/static fallback, client lifecycle controller, typed DOM/worker bridge and shared PortraitRuntime. Mobile/narrow devices use OffscreenCanvas workers when supported; desktop/compatibility use the same runtime on the main thread. Preserve shader/config/sampling and source/derived image hashes. Record every comparable Lighthouse run; do not add user-agent/auditor detection or delay functionality past measurement. Current architecture/evidence: docs/PHASE_2_1_REPORT.md.
+Server figure/static fallback, client lifecycle controller, typed DOM/worker bridge and shared PortraitRuntime. Mobile/narrow devices use OffscreenCanvas workers when supported; desktop/compatibility use the same runtime on the main thread. Phase 3 extends the shader/runtime for targets; preserve portrait shading/config/sampling and source/derived image hashes. Record every comparable Lighthouse run; do not add user-agent/auditor detection or delay functionality past measurement. Architecture/evidence: docs/PARTICLE_ENGINE_ARCHITECTURE.md and phase reports.

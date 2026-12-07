@@ -18,6 +18,7 @@ export type PortraitCommand =
   | { type: "resize"; size: ViewportSize }
   | { type: "pointer"; x: number; y: number; active: boolean }
   | { type: "visible"; visible: boolean }
+  | { type: "scroll"; progress: number }
   | { type: "dispose" };
 export type PortraitEvent =
   | { type: "ready"; assembly: "assembling" | "complete" }

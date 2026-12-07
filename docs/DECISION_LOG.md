@@ -1,5 +1,11 @@
 # Decision log
 
+## Phase 3 — native-scroll morphing
+
+User explicitly authorized Phase 3 after stable e22e478, superseding the old stop gate. Existing feat/scroll-particle-morphing branch verified at that exact stable HEAD before edits. Extend the common runtime; retain worker/main ownership, photo sampler, original assets and quality tiers. No GSAP/Lenis is needed for absolute section interpolation; passive native scroll preserves keyboard, anchors and touch behavior without another dependency or frame loop.
+
+Choose one constant-backbuffer fixed layer and reserved visual slots, rather than reallocating a full-screen GPU canvas while scrolling. GPU mixes six static targets; DOM sends scalar progress. Reserve slots in server HTML so enhancement does not shift content. Repeat atmosphere/wave for the extra existing sections; clamp Contact to the native page bottom. Context/page visibility replaces hero-only visibility because the scene now persists beyond the hero. Preserve the original lifecycle/context-loss test with this updated pause contract.
+
 ## 2026-12-07 ? Scope
 
 Honor the final explicit Phase 1-only instruction. Defer animations, live integration, content research and resume creation. Hand-initialize Next.js to preserve the existing Git directory and private assets, avoiding scaffold overwrite prompts and starter branding.
@@ -40,3 +46,5 @@ Official references: https://threejs.org/docs/pages/WebGLRenderer, https://three
 Fresh baseline reproduced mobile 71 (TBT ~2890ms) and desktop 97, alongside published Phase 2 values 71/94. CPU and browser traces identified UI-thread context/renderer setup, module initialization and particle sampling. A short-lived preparation worker improved mobile to 78 but retained native visible-canvas startup blocking. Full worker rendering improved the intermediate mobile result to 84; server-only figure/image markup and a small client controller reached 87. Exact appearance inputs are unchanged.
 An all-worker desktop capture showed ~44?45 FPS under SwiftShader, so worker rendering is confined to the existing coarse/narrow device category. Desktop and worker-unavailable/blocked environments retain interactive main-thread rendering using the same runtime. Removed unused depth storage/clears. Offscreen section containment and Webpack were evaluated; neither showed reliable gain and neither is retained. Default Turbopack and original design CSS are preserved.
 Later desktop A/B runs showed environment-sensitive cadence: median 60 for both in one browser process, but 51.1 baseline versus 48.1 optimized with fresh processes. The early all-worker result does not establish an inherent worker penalty. All timing domains, baseline freshness, rejected experiments, repeated final results and target status are documented in PHASE_2_1_REPORT.md. No auditor-specific detection or delayed startup gate.
+
+Visual midpoint review found opaque narrow-layout content could hide a complete transition. Use a 78% black content underlay below 900px and verify the rendered layer remains visible at the long Skills-to-Work midpoint. Feather wave/atmosphere boundaries and interpolate viewport-relative framing to avoid long-section bowing. Keep an explicit original portrait shader branch, skipping unrelated form-opacity math in the hero.

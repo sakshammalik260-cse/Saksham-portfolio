@@ -1,0 +1,976 @@
+{
+  "method": "Sequential production Chromium/SwiftShader; 3.2s per stage, rAF cadence not GPU completion; Pixel 7 emulation is not physical hardware.",
+  "results": [
+    {
+      "device": "desktop",
+      "stage": "01-portrait",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": {
+        "testid": "particle-portrait",
+        "status": "ready",
+        "count": "84000",
+        "resources": "allocated",
+        "preparation": "main",
+        "backend": "main",
+        "progress": "0.0000",
+        "stage": "PORTRAIT",
+        "running": "true",
+        "assembly": "complete",
+        "fps": "43.6",
+        "frames": "296",
+        "drawCalls": "1",
+        "influence": "0.000",
+        "bufferBytes": "7392000",
+        "renderedProgress": "0.0000"
+      },
+      "metrics": [
+        {
+          "fps": 47.42088454466272,
+          "count": 84000,
+          "frames": 150,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        },
+        {
+          "fps": 52.13456620106237,
+          "count": 84000,
+          "frames": 203,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        },
+        {
+          "fps": 48,
+          "count": 84000,
+          "frames": 251,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        }
+      ],
+      "errors": [],
+      "sameCanvas": true,
+      "gpu": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "attributes": {
+          "alpha": true,
+          "antialias": false,
+          "depth": false,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "low-power",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "maxVertexAttributes": 16
+      }
+    },
+    {
+      "device": "desktop",
+      "stage": "02-dispersed",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": {
+        "testid": "particle-portrait",
+        "status": "ready",
+        "count": "84000",
+        "resources": "allocated",
+        "preparation": "main",
+        "backend": "main",
+        "progress": "1.0000",
+        "stage": "DISPERSED",
+        "running": "true",
+        "assembly": "complete",
+        "fps": "46.2",
+        "frames": "567",
+        "drawCalls": "1",
+        "influence": "0.000",
+        "bufferBytes": "7392000",
+        "renderedProgress": "1.0000"
+      },
+      "metrics": [
+        {
+          "fps": 46.232539838678015,
+          "count": 84000,
+          "frames": 432,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 1
+        },
+        {
+          "fps": 44.265197717883126,
+          "count": 84000,
+          "frames": 477,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 1
+        },
+        {
+          "fps": 43,
+          "count": 84000,
+          "frames": 520,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 1
+        }
+      ],
+      "errors": [],
+      "sameCanvas": true,
+      "gpu": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "attributes": {
+          "alpha": true,
+          "antialias": false,
+          "depth": false,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "low-power",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "maxVertexAttributes": 16
+      }
+    },
+    {
+      "device": "desktop",
+      "stage": "03-constellation",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": {
+        "testid": "particle-portrait",
+        "status": "ready",
+        "count": "84000",
+        "resources": "allocated",
+        "preparation": "main",
+        "backend": "main",
+        "progress": "2.0002",
+        "stage": "CONSTELLATION",
+        "running": "true",
+        "assembly": "complete",
+        "fps": "53.0",
+        "frames": "864",
+        "drawCalls": "1",
+        "influence": "0.000",
+        "bufferBytes": "7392000",
+        "renderedProgress": "2.0002"
+      },
+      "metrics": [
+        {
+          "fps": 47.216210899075335,
+          "count": 84000,
+          "frames": 706,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 2.000183025240845
+        },
+        {
+          "fps": 52.1294383790695,
+          "count": 84000,
+          "frames": 759,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 2.000183025240845
+        },
+        {
+          "fps": 51.155927201180525,
+          "count": 84000,
+          "frames": 811,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 2.000183025240845
+        }
+      ],
+      "errors": [],
+      "sameCanvas": true,
+      "gpu": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "attributes": {
+          "alpha": true,
+          "antialias": false,
+          "depth": false,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "low-power",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "maxVertexAttributes": 16
+      }
+    },
+    {
+      "device": "desktop",
+      "stage": "04-atmosphere",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": {
+        "testid": "particle-portrait",
+        "status": "ready",
+        "count": "84000",
+        "resources": "allocated",
+        "preparation": "main",
+        "backend": "main",
+        "progress": "3.0000",
+        "stage": "ATMOSPHERE",
+        "running": "true",
+        "assembly": "complete",
+        "fps": "42.3",
+        "frames": "1181",
+        "drawCalls": "1",
+        "influence": "0.000",
+        "bufferBytes": "7392000",
+        "renderedProgress": "3.0000"
+      },
+      "metrics": [
+        {
+          "fps": 45,
+          "count": 84000,
+          "frames": 1004,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 3
+        },
+        {
+          "fps": 47,
+          "count": 84000,
+          "frames": 1051,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 3
+        },
+        {
+          "fps": 44.52187379016644,
+          "count": 84000,
+          "frames": 1097,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 3
+        }
+      ],
+      "errors": [],
+      "sameCanvas": true,
+      "gpu": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "attributes": {
+          "alpha": true,
+          "antialias": false,
+          "depth": false,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "low-power",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "maxVertexAttributes": 16
+      }
+    },
+    {
+      "device": "desktop",
+      "stage": "05-wave",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": {
+        "testid": "particle-portrait",
+        "status": "ready",
+        "count": "84000",
+        "resources": "allocated",
+        "preparation": "main",
+        "backend": "main",
+        "progress": "4.0000",
+        "stage": "WAVE",
+        "running": "true",
+        "assembly": "complete",
+        "fps": "49.2",
+        "frames": "1457",
+        "drawCalls": "1",
+        "influence": "0.000",
+        "bufferBytes": "7392000",
+        "renderedProgress": "4.0000"
+      },
+      "metrics": [
+        {
+          "fps": 47.42547425474251,
+          "count": 84000,
+          "frames": 1311,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 4
+        },
+        {
+          "fps": 47.211566833874265,
+          "count": 84000,
+          "frames": 1359,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 4
+        },
+        {
+          "fps": 48,
+          "count": 84000,
+          "frames": 1407,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 4
+        }
+      ],
+      "errors": [],
+      "sameCanvas": true,
+      "gpu": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "attributes": {
+          "alpha": true,
+          "antialias": false,
+          "depth": false,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "low-power",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "maxVertexAttributes": 16
+      }
+    },
+    {
+      "device": "desktop",
+      "stage": "06-monogram",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": {
+        "testid": "particle-portrait",
+        "status": "ready",
+        "count": "84000",
+        "resources": "allocated",
+        "preparation": "main",
+        "backend": "main",
+        "progress": "5.0000",
+        "stage": "MONOGRAM",
+        "running": "true",
+        "assembly": "complete",
+        "fps": "46.0",
+        "frames": "1741",
+        "drawCalls": "1",
+        "influence": "0.000",
+        "bufferBytes": "7392000",
+        "renderedProgress": "5.0000"
+      },
+      "metrics": [
+        {
+          "fps": 50,
+          "count": 84000,
+          "frames": 1604,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 5
+        },
+        {
+          "fps": 43.549791928771775,
+          "count": 84000,
+          "frames": 1649,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 5
+        },
+        {
+          "fps": 45.24886877828061,
+          "count": 84000,
+          "frames": 1695,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 5
+        }
+      ],
+      "errors": [],
+      "sameCanvas": true,
+      "gpu": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "attributes": {
+          "alpha": true,
+          "antialias": false,
+          "depth": false,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "low-power",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "maxVertexAttributes": 16
+      }
+    },
+    {
+      "device": "mobile",
+      "stage": "01-portrait",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": {
+        "testid": "particle-portrait",
+        "status": "ready",
+        "count": "18000",
+        "resources": "allocated",
+        "preparation": "worker",
+        "backend": "worker",
+        "progress": "0.0000",
+        "stage": "PORTRAIT",
+        "running": "true",
+        "assembly": "complete",
+        "fps": "60.0",
+        "frames": "299",
+        "drawCalls": "1",
+        "influence": "0.000",
+        "bufferBytes": "1584000",
+        "renderedProgress": "0.0000"
+      },
+      "metrics": [
+        {
+          "fps": 60,
+          "count": 18000,
+          "frames": 117,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 0
+        },
+        {
+          "fps": 60.00393468424159,
+          "count": 18000,
+          "frames": 178,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 0
+        },
+        {
+          "fps": 60.00393468424159,
+          "count": 18000,
+          "frames": 239,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 0
+        },
+        {
+          "fps": 60,
+          "count": 18000,
+          "frames": 299,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 0
+        }
+      ],
+      "errors": [],
+      "sameCanvas": true,
+      "gpu": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "attributes": {
+          "alpha": true,
+          "antialias": false,
+          "depth": false,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "low-power",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "maxVertexAttributes": 16,
+        "geometries": 1,
+        "programs": 1
+      }
+    },
+    {
+      "device": "mobile",
+      "stage": "02-dispersed",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": {
+        "testid": "particle-portrait",
+        "status": "ready",
+        "count": "18000",
+        "resources": "allocated",
+        "preparation": "worker",
+        "backend": "worker",
+        "progress": "1.0004",
+        "stage": "DISPERSED",
+        "running": "true",
+        "assembly": "complete",
+        "fps": "60.0",
+        "frames": "602",
+        "drawCalls": "1",
+        "influence": "0.000",
+        "bufferBytes": "1584000",
+        "renderedProgress": "1.0004"
+      },
+      "metrics": [
+        {
+          "fps": 60,
+          "count": 18000,
+          "frames": 481,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 1.0003740974898059
+        },
+        {
+          "fps": 60,
+          "count": 18000,
+          "frames": 541,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 1.0003740974898059
+        },
+        {
+          "fps": 60.00393468424157,
+          "count": 18000,
+          "frames": 602,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 1.0003740974898059
+        }
+      ],
+      "errors": [],
+      "sameCanvas": true,
+      "gpu": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "attributes": {
+          "alpha": true,
+          "antialias": false,
+          "depth": false,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "low-power",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "maxVertexAttributes": 16,
+        "geometries": 1,
+        "programs": 1
+      }
+    },
+    {
+      "device": "mobile",
+      "stage": "03-constellation",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": {
+        "testid": "particle-portrait",
+        "status": "ready",
+        "count": "18000",
+        "resources": "allocated",
+        "preparation": "worker",
+        "backend": "worker",
+        "progress": "2.0000",
+        "stage": "CONSTELLATION",
+        "running": "true",
+        "assembly": "complete",
+        "fps": "60.0",
+        "frames": "904",
+        "drawCalls": "1",
+        "influence": "0.000",
+        "bufferBytes": "1584000",
+        "renderedProgress": "2.0000"
+      },
+      "metrics": [
+        {
+          "fps": 60,
+          "count": 18000,
+          "frames": 783,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 1.9999625902510194
+        },
+        {
+          "fps": 60,
+          "count": 18000,
+          "frames": 843,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 1.9999625902510194
+        },
+        {
+          "fps": 60.00393468424157,
+          "count": 18000,
+          "frames": 904,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 1.9999625902510194
+        }
+      ],
+      "errors": [],
+      "sameCanvas": true,
+      "gpu": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "attributes": {
+          "alpha": true,
+          "antialias": false,
+          "depth": false,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "low-power",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "maxVertexAttributes": 16,
+        "geometries": 1,
+        "programs": 1
+      }
+    },
+    {
+      "device": "mobile",
+      "stage": "04-atmosphere",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": {
+        "testid": "particle-portrait",
+        "status": "ready",
+        "count": "18000",
+        "resources": "allocated",
+        "preparation": "worker",
+        "backend": "worker",
+        "progress": "3.0000",
+        "stage": "ATMOSPHERE",
+        "running": "true",
+        "assembly": "complete",
+        "fps": "60.0",
+        "frames": "1268",
+        "drawCalls": "1",
+        "influence": "0.000",
+        "bufferBytes": "1584000",
+        "renderedProgress": "3.0000"
+      },
+      "metrics": [
+        {
+          "fps": 60.00393468424168,
+          "count": 18000,
+          "frames": 1086,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 3
+        },
+        {
+          "fps": 60,
+          "count": 18000,
+          "frames": 1146,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 3
+        },
+        {
+          "fps": 60.00393468424146,
+          "count": 18000,
+          "frames": 1207,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 3
+        }
+      ],
+      "errors": [],
+      "sameCanvas": true,
+      "gpu": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "attributes": {
+          "alpha": true,
+          "antialias": false,
+          "depth": false,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "low-power",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "maxVertexAttributes": 16,
+        "geometries": 1,
+        "programs": 1
+      }
+    },
+    {
+      "device": "mobile",
+      "stage": "05-wave",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": {
+        "testid": "particle-portrait",
+        "status": "ready",
+        "count": "18000",
+        "resources": "allocated",
+        "preparation": "worker",
+        "backend": "worker",
+        "progress": "3.9993",
+        "stage": "WAVE",
+        "running": "true",
+        "assembly": "complete",
+        "fps": "60.0",
+        "frames": "1631",
+        "drawCalls": "1",
+        "influence": "0.000",
+        "bufferBytes": "1584000",
+        "renderedProgress": "3.9993"
+      },
+      "metrics": [
+        {
+          "fps": 60.00393468424146,
+          "count": 18000,
+          "frames": 1509,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 3.99925016871204
+        },
+        {
+          "fps": 60.00393468424168,
+          "count": 18000,
+          "frames": 1570,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 3.99925016871204
+        },
+        {
+          "fps": 60.00393468424146,
+          "count": 18000,
+          "frames": 1631,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 3.99925016871204
+        }
+      ],
+      "errors": [],
+      "sameCanvas": true,
+      "gpu": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "attributes": {
+          "alpha": true,
+          "antialias": false,
+          "depth": false,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "low-power",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "maxVertexAttributes": 16,
+        "geometries": 1,
+        "programs": 1
+      }
+    },
+    {
+      "device": "mobile",
+      "stage": "06-monogram",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": {
+        "testid": "particle-portrait",
+        "status": "ready",
+        "count": "18000",
+        "resources": "allocated",
+        "preparation": "worker",
+        "backend": "worker",
+        "progress": "5.0000",
+        "stage": "MONOGRAM",
+        "running": "true",
+        "assembly": "complete",
+        "fps": "60.0",
+        "frames": "1935",
+        "drawCalls": "1",
+        "influence": "0.000",
+        "bufferBytes": "1584000",
+        "renderedProgress": "5.0000"
+      },
+      "metrics": [
+        {
+          "fps": 60.00393468424168,
+          "count": 18000,
+          "frames": 1814,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 5
+        },
+        {
+          "fps": 60,
+          "count": 18000,
+          "frames": 1874,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 5
+        },
+        {
+          "fps": 60.00393468424146,
+          "count": 18000,
+          "frames": 1935,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 5
+        }
+      ],
+      "errors": [],
+      "sameCanvas": true,
+      "gpu": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "attributes": {
+          "alpha": true,
+          "antialias": false,
+          "depth": false,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "low-power",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "maxVertexAttributes": 16,
+        "geometries": 1,
+        "programs": 1
+      }
+    }
+  ]
+}

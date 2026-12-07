@@ -1,0 +1,3238 @@
+{
+  "audits": [
+    {
+      "label": "before-mobile",
+      "categories": {
+        "performance": 88,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63
+      },
+      "tbtMs": 477.280475,
+      "lcpMs": 1210.2927,
+      "cls": 0,
+      "lighthouseVersion": "13.7.0",
+      "fetchTime": "2026-12-07T15:51:56.945Z",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmarkIndex": 1361,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "settings": {
+        "output": [
+          "json"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "mobile",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "duration": 327,
+          "startTime": 2115.43905
+        },
+        {
+          "url": "Unattributable",
+          "duration": 265,
+          "startTime": 707.14635
+        },
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/41iwuadxkzfqg.js",
+          "duration": 142,
+          "startTime": 1903.2927
+        }
+      ],
+      "mainThreadWork": [
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 568.0239999999998
+        },
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 492.3560000000009
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 326.82399999999996
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 43.744
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 16.767999999999997
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 10.696
+        }
+      ]
+    },
+    {
+      "label": "before-desktop",
+      "categories": {
+        "performance": 94,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63
+      },
+      "tbtMs": 198.46317499999992,
+      "lcpMs": 308.1473,
+      "cls": 0,
+      "lighthouseVersion": "13.7.0",
+      "fetchTime": "2026-12-07T15:52:12.991Z",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmarkIndex": 1523.5,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "settings": {
+        "output": [
+          "json"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "desktop",
+        "throttling": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": false,
+          "width": 1350,
+          "height": 940,
+          "deviceScaleFactor": 1,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/06_p390bouvxi.js",
+          "duration": 180,
+          "startTime": 741.2946
+        },
+        {
+          "url": "Unattributable",
+          "duration": 99.99999999999994,
+          "startTime": 228.07365
+        },
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "duration": 84,
+          "startTime": 452.2209499999999
+        }
+      ],
+      "mainThreadWork": [
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 624.2659999999944
+        },
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 197.31300000000013
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 100.63
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 22.863999999999994
+        },
+        {
+          "group": "garbageCollection",
+          "groupLabel": "Garbage Collection",
+          "duration": 10.577999999999998
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 8.804999999999996
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 3.962999999999999
+        }
+      ]
+    },
+    {
+      "label": "after-mobile-1",
+      "categories": {
+        "performance": 88,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63
+      },
+      "tbtMs": 471.78240000000017,
+      "lcpMs": 1222.8704,
+      "cls": 0,
+      "lighthouseVersion": "13.7.0",
+      "fetchTime": "2026-12-07T18:03:12.110Z",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmarkIndex": 1080,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "settings": {
+        "output": [
+          "json"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "mobile",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "duration": 384,
+          "startTime": 2134.3055999999997
+        },
+        {
+          "url": "http://127.0.0.1:3000/",
+          "duration": 232.9999999999999,
+          "startTime": 819.4352
+        },
+        {
+          "url": "Unattributable",
+          "duration": 79,
+          "startTime": 615.4352
+        },
+        {
+          "url": "Unattributable",
+          "duration": 67,
+          "startTime": 694.4352
+        },
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "duration": 54,
+          "startTime": 2518.3055999999997
+        }
+      ],
+      "mainThreadWork": [
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 712.6799999999987
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 510.60400000000004
+        },
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 438.2880000000003
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 68.06799999999998
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 25.259999999999998
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 21.368
+        }
+      ]
+    },
+    {
+      "label": "after-mobile-2",
+      "categories": {
+        "performance": 83,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63
+      },
+      "tbtMs": 704.0000000000001,
+      "lcpMs": 1210.3099,
+      "cls": 0,
+      "lighthouseVersion": "13.7.0",
+      "fetchTime": "2026-12-07T18:03:33.691Z",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmarkIndex": 1244.5,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "settings": {
+        "output": [
+          "json"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "mobile",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "duration": 395,
+          "startTime": 2150.3098999999997
+        },
+        {
+          "url": "Unattributable",
+          "duration": 364.9999999999999,
+          "startTime": 976.15495
+        },
+        {
+          "url": "http://127.0.0.1:3000/",
+          "duration": 171,
+          "startTime": 805.15495
+        },
+        {
+          "url": "Unattributable",
+          "duration": 125,
+          "startTime": 609.15495
+        },
+        {
+          "url": "Unattributable",
+          "duration": 61,
+          "startTime": 734.15495
+        }
+      ],
+      "mainThreadWork": [
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 844.5719999999999
+        },
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 664.9559999999987
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 376.38800000000003
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 60.172
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 18.183999999999994
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 16.688
+        }
+      ]
+    },
+    {
+      "label": "after-mobile-3",
+      "categories": {
+        "performance": 84,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63
+      },
+      "tbtMs": 644.5077499999995,
+      "lcpMs": 1208.9845,
+      "cls": 0,
+      "lighthouseVersion": "13.7.0",
+      "fetchTime": "2026-12-07T18:03:53.647Z",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmarkIndex": 1240.5,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "settings": {
+        "output": [
+          "json"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "mobile",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "duration": 385.99999999999955,
+          "startTime": 2247.9845
+        },
+        {
+          "url": "Unattributable",
+          "duration": 285,
+          "startTime": 1096.49225
+        },
+        {
+          "url": "http://127.0.0.1:3000/",
+          "duration": 192,
+          "startTime": 904.49225
+        },
+        {
+          "url": "Unattributable",
+          "duration": 178,
+          "startTime": 660.49225
+        },
+        {
+          "url": "Unattributable",
+          "duration": 55,
+          "startTime": 838.49225
+        },
+        {
+          "url": "Unattributable",
+          "duration": 54,
+          "startTime": 606.49225
+        }
+      ],
+      "mainThreadWork": [
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 842.4200000000013
+        },
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 556.7439999999992
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 425.788
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 64.492
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 18.695999999999994
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 15.132
+        },
+        {
+          "group": "garbageCollection",
+          "groupLabel": "Garbage Collection",
+          "duration": 4.075999999999999
+        }
+      ]
+    },
+    {
+      "label": "after-desktop-1",
+      "categories": {
+        "performance": 92,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63
+      },
+      "tbtMs": 224.51749999999998,
+      "lcpMs": 309.92999999999995,
+      "cls": 0,
+      "lighthouseVersion": "13.7.0",
+      "fetchTime": "2026-12-07T18:04:12.876Z",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmarkIndex": 1338,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "settings": {
+        "output": [
+          "json"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "desktop",
+        "throttling": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": false,
+          "width": 1350,
+          "height": 940,
+          "deviceScaleFactor": 1,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/261hewu4q39b5.js",
+          "duration": 171,
+          "startTime": 777.8600000000001
+        },
+        {
+          "url": "Unattributable",
+          "duration": 125.00000000000006,
+          "startTime": 264.96500000000003
+        },
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "duration": 98,
+          "startTime": 454.8950000000001
+        },
+        {
+          "url": "http://127.0.0.1:3000/",
+          "duration": 53.00000000000003,
+          "startTime": 211.965
+        }
+      ],
+      "mainThreadWork": [
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 606.7869999999971
+        },
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 299.8209999999879
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 117.71399999999998
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 25.773
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 18.904
+        },
+        {
+          "group": "garbageCollection",
+          "groupLabel": "Garbage Collection",
+          "duration": 12.516000000000004
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 4.271000000000001
+        }
+      ]
+    },
+    {
+      "label": "after-desktop-2",
+      "categories": {
+        "performance": 94,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63
+      },
+      "tbtMs": 199.41004999999996,
+      "lcpMs": 322.35979999999995,
+      "cls": 0,
+      "lighthouseVersion": "13.7.0",
+      "fetchTime": "2026-12-07T18:04:32.549Z",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmarkIndex": 1277.5,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "settings": {
+        "output": [
+          "json"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "desktop",
+        "throttling": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": false,
+          "width": 1350,
+          "height": 940,
+          "deviceScaleFactor": 1,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "longTasks": [
+        {
+          "url": "Unattributable",
+          "duration": 128.99999999999994,
+          "startTime": 281.1799
+        },
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/261hewu4q39b5.js",
+          "duration": 120,
+          "startTime": 834.7195999999999
+        },
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "duration": 109,
+          "startTime": 473.5396999999999
+        },
+        {
+          "url": "http://127.0.0.1:3000/",
+          "duration": 71.99999999999997,
+          "startTime": 203.1799
+        },
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2dkepu8ihhpyv.js",
+          "duration": 61,
+          "startTime": 773.7195999999999
+        }
+      ],
+      "mainThreadWork": [
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 541.3929999999971
+        },
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 285.2159999999994
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 146.239
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 29.054999999999993
+        },
+        {
+          "group": "garbageCollection",
+          "groupLabel": "Garbage Collection",
+          "duration": 13.984999999999994
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 8.627
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 7.5729999999999995
+        }
+      ]
+    },
+    {
+      "label": "pre-continuity-mobile-1",
+      "categories": {
+        "performance": 87,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63
+      },
+      "tbtMs": 510.5000000000001,
+      "lcpMs": 1209.9906999999998,
+      "cls": 0,
+      "lighthouseVersion": "13.7.0",
+      "fetchTime": "2026-12-07T18:14:38.433Z",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmarkIndex": 1343,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "settings": {
+        "output": [
+          "json"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "mobile",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "duration": 351,
+          "startTime": 2209.9907000000003
+        },
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/41iwuadxkzfqg.js",
+          "duration": 184,
+          "startTime": 1909.9907000000003
+        },
+        {
+          "url": "Unattributable",
+          "duration": 163,
+          "startTime": 613.99535
+        },
+        {
+          "url": "Unattributable",
+          "duration": 160.0000000000001,
+          "startTime": 865.99535
+        },
+        {
+          "url": "Unattributable",
+          "duration": 78,
+          "startTime": 776.99535
+        }
+      ],
+      "mainThreadWork": [
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 687.7759999999997
+        },
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 595.2079999999996
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 421.3280000000001
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 61.484
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 21.46399999999999
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 16.952
+        }
+      ]
+    },
+    {
+      "label": "pre-continuity-mobile-2",
+      "categories": {
+        "performance": 89,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63
+      },
+      "tbtMs": 436.21045000000004,
+      "lcpMs": 1209.5791,
+      "cls": 0,
+      "lighthouseVersion": "13.7.0",
+      "fetchTime": "2026-12-07T18:14:57.270Z",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmarkIndex": 1416,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "settings": {
+        "output": [
+          "json"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "mobile",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "duration": 391,
+          "startTime": 1964.36865
+        },
+        {
+          "url": "http://127.0.0.1:3000/",
+          "duration": 225,
+          "startTime": 678.78955
+        },
+        {
+          "url": "Unattributable",
+          "duration": 59,
+          "startTime": 610.78955
+        },
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "duration": 51,
+          "startTime": 2355.36865
+        }
+      ],
+      "mainThreadWork": [
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 610.7879999999985
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 466.29200000000003
+        },
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 356.1880000000015
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 51.15599999999999
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 19.499999999999996
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 14.42
+        }
+      ]
+    },
+    {
+      "label": "pre-continuity-mobile-3",
+      "categories": {
+        "performance": 84,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63
+      },
+      "tbtMs": 641.168825,
+      "lcpMs": 1207.7749,
+      "cls": 0,
+      "lighthouseVersion": "13.7.0",
+      "fetchTime": "2026-12-07T18:15:15.161Z",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmarkIndex": 1464.5,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "settings": {
+        "output": [
+          "json"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "mobile",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/08muj3_6l9f-c.js",
+          "duration": 431,
+          "startTime": 2111.6623499999996
+        },
+        {
+          "url": "Unattributable",
+          "duration": 284.9999999999998,
+          "startTime": 880.88745
+        },
+        {
+          "url": "http://127.0.0.1:3000/",
+          "duration": 204,
+          "startTime": 676.88745
+        },
+        {
+          "url": "Unattributable",
+          "duration": 58,
+          "startTime": 608.88745
+        }
+      ],
+      "mainThreadWork": [
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 641.3839999999988
+        },
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 592.9519999999992
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 417.25200000000007
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 51.032000000000004
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 21.259999999999994
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 16.916
+        }
+      ]
+    },
+    {
+      "label": "pre-continuity-desktop-1",
+      "categories": {
+        "performance": 95,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63
+      },
+      "tbtMs": 190.4579999999999,
+      "lcpMs": 308.168,
+      "cls": 0,
+      "lighthouseVersion": "13.7.0",
+      "fetchTime": "2026-12-07T18:15:32.152Z",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmarkIndex": 1416,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "settings": {
+        "output": [
+          "json"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "desktop",
+        "throttling": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": false,
+          "width": 1350,
+          "height": 940,
+          "deviceScaleFactor": 1,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/1e68df9ue72n8.js",
+          "duration": 183,
+          "startTime": 745.336
+        },
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "duration": 88.99999999999994,
+          "startTime": 452.252
+        },
+        {
+          "url": "Unattributable",
+          "duration": 84,
+          "startTime": 271.084
+        },
+        {
+          "url": "http://127.0.0.1:3000/",
+          "duration": 57,
+          "startTime": 209.084
+        }
+      ],
+      "mainThreadWork": [
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 594.1559999999962
+        },
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 232.7109999999918
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 127.82700000000001
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 24.165999999999997
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 13.504000000000007
+        },
+        {
+          "group": "garbageCollection",
+          "groupLabel": "Garbage Collection",
+          "duration": 11.278999999999993
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 3.012
+        }
+      ]
+    },
+    {
+      "label": "pre-continuity-desktop-2",
+      "categories": {
+        "performance": 95,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63
+      },
+      "tbtMs": 182.02685000000008,
+      "lcpMs": 309.8926,
+      "cls": 0,
+      "lighthouseVersion": "13.7.0",
+      "fetchTime": "2026-12-07T18:15:51.629Z",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmarkIndex": 1435.5,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "settings": {
+        "output": [
+          "json"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "desktop",
+        "throttling": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": false,
+          "width": 1350,
+          "height": 940,
+          "deviceScaleFactor": 1,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "longTasks": [
+        {
+          "url": "Unattributable",
+          "duration": 135,
+          "startTime": 255.9463
+        },
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/1e68df9ue72n8.js",
+          "duration": 111,
+          "startTime": 774.7852
+        },
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "duration": 92.00000000000006,
+          "startTime": 454.8389
+        },
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/3_1b30-u2wry_.js",
+          "duration": 55,
+          "startTime": 719.7852
+        },
+        {
+          "url": "http://127.0.0.1:3000/",
+          "duration": 51,
+          "startTime": 204.9463
+        }
+      ],
+      "mainThreadWork": [
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 479.43299999999846
+        },
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 294.5209999999983
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 109.74000000000002
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 37.543
+        },
+        {
+          "group": "garbageCollection",
+          "groupLabel": "Garbage Collection",
+          "duration": 13.593000000000004
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 9.078999999999997
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 4.755999999999999
+        }
+      ]
+    },
+    {
+      "label": "final-mobile-1",
+      "categories": {
+        "performance": 85,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63
+      },
+      "tbtMs": 595.2826750000002,
+      "lcpMs": 1207.6231,
+      "cls": 0,
+      "lighthouseVersion": "13.7.0",
+      "fetchTime": "2026-12-07T18:32:41.094Z",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmarkIndex": 1245,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "settings": {
+        "output": [
+          "json"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "mobile",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "duration": 378,
+          "startTime": 2111.43465
+        },
+        {
+          "url": "Unattributable",
+          "duration": 347.0000000000001,
+          "startTime": 832.81155
+        },
+        {
+          "url": "http://127.0.0.1:3000/",
+          "duration": 174,
+          "startTime": 658.81155
+        }
+      ],
+      "mainThreadWork": [
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 619.1919999999994
+        },
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 564.8919999999999
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 352.9880000000001
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 73.872
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 20.355999999999998
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 15.783999999999999
+        }
+      ]
+    },
+    {
+      "label": "final-mobile-2",
+      "categories": {
+        "performance": 81,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63
+      },
+      "tbtMs": 785.0475999999994,
+      "lcpMs": 1207.9048,
+      "cls": 0,
+      "lighthouseVersion": "13.7.0",
+      "fetchTime": "2026-12-07T18:32:57.176Z",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmarkIndex": 1285,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "settings": {
+        "output": [
+          "json"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "mobile",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "longTasks": [
+        {
+          "url": "Unattributable",
+          "duration": 460.9999999999999,
+          "startTime": 744.9524
+        },
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "duration": 352.99999999999955,
+          "startTime": 2120.9048
+        },
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/41iwuadxkzfqg.js",
+          "duration": 182.99999999999977,
+          "startTime": 1937.9048
+        },
+        {
+          "url": "Unattributable",
+          "duration": 65,
+          "startTime": 603.9524
+        },
+        {
+          "url": "Unattributable",
+          "duration": 65,
+          "startTime": 668.9524
+        }
+      ],
+      "mainThreadWork": [
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 853.888000000001
+        },
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 525.1720000000004
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 411.0759999999999
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 66.74399999999999
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 16.700000000000006
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 16.287999999999997
+        }
+      ]
+    },
+    {
+      "label": "final-mobile-3",
+      "categories": {
+        "performance": 84,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63
+      },
+      "tbtMs": 631.856575,
+      "lcpMs": 1131.8579,
+      "cls": 0,
+      "lighthouseVersion": "13.7.0",
+      "fetchTime": "2026-12-07T18:33:13.316Z",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmarkIndex": 1414.5,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "settings": {
+        "output": [
+          "json"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "mobile",
+        "throttling": {
+          "rttMs": 150,
+          "throughputKbps": 1638.4,
+          "requestLatencyMs": 562.5,
+          "downloadThroughputKbps": 1474.5600000000002,
+          "uploadThroughputKbps": 675,
+          "cpuSlowdownMultiplier": 4
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 412,
+          "height": 823,
+          "deviceScaleFactor": 1.75,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "duration": 422,
+          "startTime": 2110.28685
+        },
+        {
+          "url": "Unattributable",
+          "duration": 294,
+          "startTime": 869.42895
+        },
+        {
+          "url": "http://127.0.0.1:3000/",
+          "duration": 193,
+          "startTime": 676.42895
+        },
+        {
+          "url": "Unattributable",
+          "duration": 60,
+          "startTime": 606.42895
+        }
+      ],
+      "mainThreadWork": [
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 625.8239999999998
+        },
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 616.8079999999993
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 403.28000000000003
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 46.424
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 15.696
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 14.12
+        }
+      ]
+    },
+    {
+      "label": "final-desktop-1",
+      "categories": {
+        "performance": 94,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63
+      },
+      "tbtMs": 198,
+      "lcpMs": 309.5568999999999,
+      "cls": 0,
+      "lighthouseVersion": "13.7.0",
+      "fetchTime": "2026-12-07T18:33:29.181Z",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmarkIndex": 1304.5,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "settings": {
+        "output": [
+          "json"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "desktop",
+        "throttling": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": false,
+          "width": 1350,
+          "height": 940,
+          "deviceScaleFactor": 1,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/35vcry6lrz_dt.js",
+          "duration": 126,
+          "startTime": 847.33535
+        },
+        {
+          "url": "Unattributable",
+          "duration": 123,
+          "startTime": 350.77844999999996
+        },
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/08muj3_6l9f-c.js",
+          "duration": 96.99999999999994,
+          "startTime": 501.5569
+        },
+        {
+          "url": "Unattributable",
+          "duration": 61,
+          "startTime": 180.77845
+        },
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/0jx9294-tw49f.js",
+          "duration": 56,
+          "startTime": 791.33535
+        },
+        {
+          "url": "http://127.0.0.1:3000/",
+          "duration": 54,
+          "startTime": 288.77844999999996
+        }
+      ],
+      "mainThreadWork": [
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 528.6339999999974
+        },
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 322.9629999999821
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 170.28300000000004
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 25.902000000000005
+        },
+        {
+          "group": "garbageCollection",
+          "groupLabel": "Garbage Collection",
+          "duration": 25.203000000000007
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 9.245999999999999
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 3.093
+        }
+      ]
+    },
+    {
+      "label": "final-desktop-2",
+      "categories": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 63
+      },
+      "tbtMs": 131.418875,
+      "lcpMs": 306.32450000000006,
+      "cls": 0,
+      "lighthouseVersion": "13.7.0",
+      "fetchTime": "2026-12-07T18:33:47.806Z",
+      "environment": {
+        "networkUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+        "hostUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "benchmarkIndex": 1443,
+        "credits": {
+          "axe-core": "4.14.1"
+        }
+      },
+      "settings": {
+        "output": [
+          "json"
+        ],
+        "maxWaitForFcp": 30000,
+        "maxWaitForLoad": 45000,
+        "pauseAfterFcpMs": 1000,
+        "pauseAfterLoadMs": 1000,
+        "networkQuietThresholdMs": 1000,
+        "cpuQuietThresholdMs": 1000,
+        "formFactor": "desktop",
+        "throttling": {
+          "rttMs": 40,
+          "throughputKbps": 10240,
+          "requestLatencyMs": 0,
+          "downloadThroughputKbps": 0,
+          "uploadThroughputKbps": 0,
+          "cpuSlowdownMultiplier": 1
+        },
+        "throttlingMethod": "simulate",
+        "screenEmulation": {
+          "mobile": false,
+          "width": 1350,
+          "height": 940,
+          "deviceScaleFactor": 1,
+          "disabled": false
+        },
+        "emulatedUserAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36",
+        "auditMode": false,
+        "gatherMode": false,
+        "clearStorageTypes": [
+          "file_systems",
+          "shader_cache",
+          "service_workers",
+          "cache_storage"
+        ],
+        "disableStorageReset": false,
+        "debugNavigation": false,
+        "channel": "cli",
+        "usePassiveGathering": false,
+        "disableFullPageScreenshot": false,
+        "skipAboutBlank": false,
+        "blankPage": "about:blank",
+        "ignoreStatusCode": false,
+        "locale": "en-US",
+        "blockedUrlPatterns": null,
+        "additionalTraceCategories": null,
+        "extraHeaders": null,
+        "precomputedLanternData": null,
+        "onlyAudits": null,
+        "onlyCategories": [
+          "performance",
+          "accessibility",
+          "best-practices",
+          "seo"
+        ],
+        "skipAudits": null
+      },
+      "longTasks": [
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/35vcry6lrz_dt.js",
+          "duration": 96,
+          "startTime": 793.6489999999998
+        },
+        {
+          "url": "Unattributable",
+          "duration": 93.99999999999989,
+          "startTime": 257.16225
+        },
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "duration": 89,
+          "startTime": 449.4867499999998
+        },
+        {
+          "url": "http://127.0.0.1:3000/_next/static/chunks/0jx9294-tw49f.js",
+          "duration": 66,
+          "startTime": 727.6489999999998
+        },
+        {
+          "url": "http://127.0.0.1:3000/",
+          "duration": 53.99999999999997,
+          "startTime": 203.16225
+        }
+      ],
+      "mainThreadWork": [
+        {
+          "group": "scriptEvaluation",
+          "groupLabel": "Script Evaluation",
+          "duration": 455.2959999999981
+        },
+        {
+          "group": "other",
+          "groupLabel": "Other",
+          "duration": 229.95099999999894
+        },
+        {
+          "group": "styleLayout",
+          "groupLabel": "Style & Layout",
+          "duration": 118.05699999999999
+        },
+        {
+          "group": "scriptParseCompile",
+          "groupLabel": "Script Parsing & Compilation",
+          "duration": 31.692999999999994
+        },
+        {
+          "group": "paintCompositeRender",
+          "groupLabel": "Rendering",
+          "duration": 10.430999999999997
+        },
+        {
+          "group": "garbageCollection",
+          "groupLabel": "Garbage Collection",
+          "duration": 10.081999999999999
+        },
+        {
+          "group": "parseHTML",
+          "groupLabel": "Parse HTML & CSS",
+          "duration": 3.2969999999999997
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "label": "initial",
+      "method": "Real 4x CDP CPU throttling; localhost; mobile emulation; software WebGL; includes 6.5s rendering",
+      "scope": "Main-document script ResourceTiming and UI heap exclude worker dependencies/isolate. Worker stage measures are a separate execution domain, not algorithm speed comparisons.",
+      "mainScriptsEncodedBytes": 147228,
+      "mainScriptsDecodedBytes": 479429,
+      "mainHeapUsedBytes": 4672052,
+      "longTasks": [
+        {
+          "start": 760.7999999970198,
+          "duration": 318
+        }
+      ],
+      "measures": [
+        {
+          "name": "portrait:first-frame",
+          "duration": 337.1000000014901
+        },
+        {
+          "name": "worker:portrait:decode",
+          "duration": 17.899999998509884
+        },
+        {
+          "name": "worker:portrait:sampling",
+          "duration": 28.30000000447035
+        },
+        {
+          "name": "worker:portrait:native-context",
+          "duration": 11.199999995529652
+        },
+        {
+          "name": "worker:portrait:context",
+          "duration": 23.899999998509884
+        },
+        {
+          "name": "worker:portrait:three-constructor",
+          "duration": 12.700000002980232
+        },
+        {
+          "name": "worker:portrait:targets",
+          "duration": 16.299999997019768
+        },
+        {
+          "name": "worker:portrait:compile",
+          "duration": 23.799999997019768
+        }
+      ],
+      "topCpuSamples": [
+        {
+          "ms": 6379.787,
+          "functionName": "(idle)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1
+        },
+        {
+          "ms": 1104.913,
+          "functionName": "(program)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1
+        },
+        {
+          "ms": 76.276,
+          "functionName": "F",
+          "scriptId": "7",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 16.848,
+          "functionName": "ho",
+          "scriptId": "9",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "lineNumber": 0,
+          "columnNumber": 103250
+        },
+        {
+          "ms": 12.617,
+          "functionName": "",
+          "scriptId": "9",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "lineNumber": 0,
+          "columnNumber": 152432
+        },
+        {
+          "ms": 10.928,
+          "functionName": "(garbage collector)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1
+        },
+        {
+          "ms": 9.521,
+          "functionName": "g.onmessage",
+          "scriptId": "25",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/261hewu4q39b5.js",
+          "lineNumber": 0,
+          "columnNumber": 2606
+        },
+        {
+          "ms": 9.277,
+          "functionName": "F",
+          "scriptId": "7",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 7.805,
+          "functionName": "F",
+          "scriptId": "7",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 7.193,
+          "functionName": "",
+          "scriptId": "25",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/261hewu4q39b5.js",
+          "lineNumber": 0,
+          "columnNumber": 1433
+        },
+        {
+          "ms": 6.479,
+          "functionName": "F",
+          "scriptId": "7",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 6.43,
+          "functionName": "",
+          "scriptId": "9",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "lineNumber": 0,
+          "columnNumber": 18954
+        },
+        {
+          "ms": 6.357,
+          "functionName": "jv",
+          "scriptId": "9",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "lineNumber": 0,
+          "columnNumber": 149982
+        },
+        {
+          "ms": 6.273,
+          "functionName": "InjectedScript",
+          "scriptId": "26",
+          "url": "",
+          "lineNumber": 7019,
+          "columnNumber": 13
+        },
+        {
+          "ms": 6.244,
+          "functionName": "F",
+          "scriptId": "7",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 5.971,
+          "functionName": "query",
+          "scriptId": "26",
+          "url": "",
+          "lineNumber": 5866,
+          "columnNumber": 20
+        },
+        {
+          "ms": 5.857,
+          "functionName": "b",
+          "scriptId": "10",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/41iwuadxkzfqg.js",
+          "lineNumber": 1,
+          "columnNumber": 93778
+        },
+        {
+          "ms": 4.853,
+          "functionName": "",
+          "scriptId": "26",
+          "url": "",
+          "lineNumber": 1,
+          "columnNumber": 9
+        },
+        {
+          "ms": 4.823,
+          "functionName": "",
+          "scriptId": "10",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/41iwuadxkzfqg.js",
+          "lineNumber": 1,
+          "columnNumber": 94441
+        },
+        {
+          "ms": 4.757,
+          "functionName": "l",
+          "scriptId": "9",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "lineNumber": 0,
+          "columnNumber": 14367
+        },
+        {
+          "ms": 4.738,
+          "functionName": "F",
+          "scriptId": "7",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 4.727,
+          "functionName": "F",
+          "scriptId": "7",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 4.466,
+          "functionName": "InjectedScript",
+          "scriptId": "45",
+          "url": "",
+          "lineNumber": 7019,
+          "columnNumber": 13
+        },
+        {
+          "ms": 4.363,
+          "functionName": "F",
+          "scriptId": "7",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 4.241,
+          "functionName": "F",
+          "scriptId": "7",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 3.546,
+          "functionName": "io",
+          "scriptId": "9",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "lineNumber": 0,
+          "columnNumber": 129163
+        },
+        {
+          "ms": 3.437,
+          "functionName": "q",
+          "scriptId": "25",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/261hewu4q39b5.js",
+          "lineNumber": 0,
+          "columnNumber": 5392
+        },
+        {
+          "ms": 3.378,
+          "functionName": "appendChild",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1
+        },
+        {
+          "ms": 3.372,
+          "functionName": "jo",
+          "scriptId": "9",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "lineNumber": 0,
+          "columnNumber": 148588
+        },
+        {
+          "ms": 3.33,
+          "functionName": "",
+          "scriptId": "4",
+          "url": "",
+          "lineNumber": 1,
+          "columnNumber": 7
+        }
+      ]
+    },
+    {
+      "label": "pre-continuity",
+      "method": "Real 4x CDP CPU throttling; localhost; mobile emulation; software WebGL; includes 6.5s rendering",
+      "scope": "Main-document script ResourceTiming and UI heap exclude worker dependencies/isolate. Worker stage measures are a separate execution domain, not algorithm speed comparisons.",
+      "mainScriptsEncodedBytes": 147269,
+      "mainScriptsDecodedBytes": 479538,
+      "mainHeapUsedBytes": 4742572,
+      "longTasks": [
+        {
+          "start": 734.1000000014901,
+          "duration": 308
+        }
+      ],
+      "measures": [
+        {
+          "name": "portrait:first-frame",
+          "duration": 273.5
+        },
+        {
+          "name": "worker:portrait:decode",
+          "duration": 6.899999998509884
+        },
+        {
+          "name": "worker:portrait:sampling",
+          "duration": 29.600000001490116
+        },
+        {
+          "name": "worker:portrait:native-context",
+          "duration": 7.700000002980232
+        },
+        {
+          "name": "worker:portrait:context",
+          "duration": 21.5
+        },
+        {
+          "name": "worker:portrait:three-constructor",
+          "duration": 14
+        },
+        {
+          "name": "worker:portrait:targets",
+          "duration": 18.100000001490116
+        },
+        {
+          "name": "worker:portrait:compile",
+          "duration": 20.5
+        }
+      ],
+      "topCpuSamples": [
+        {
+          "ms": 6196.797,
+          "functionName": "(idle)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1
+        },
+        {
+          "ms": 1054.19,
+          "functionName": "(program)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1
+        },
+        {
+          "ms": 71.587,
+          "functionName": "F",
+          "scriptId": "8",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 17.357,
+          "functionName": "ho",
+          "scriptId": "12",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "lineNumber": 0,
+          "columnNumber": 103250
+        },
+        {
+          "ms": 12.787,
+          "functionName": "",
+          "scriptId": "12",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "lineNumber": 0,
+          "columnNumber": 18954
+        },
+        {
+          "ms": 9.817,
+          "functionName": "F",
+          "scriptId": "8",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 9.533,
+          "functionName": "",
+          "scriptId": "49",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/1e68df9ue72n8.js",
+          "lineNumber": 0,
+          "columnNumber": 1534
+        },
+        {
+          "ms": 8.781,
+          "functionName": "evaluate",
+          "scriptId": "26",
+          "url": "",
+          "lineNumber": 363,
+          "columnNumber": 10
+        },
+        {
+          "ms": 8.275,
+          "functionName": "",
+          "scriptId": "12",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "lineNumber": 0,
+          "columnNumber": 152432
+        },
+        {
+          "ms": 7.037,
+          "functionName": "fz",
+          "scriptId": "12",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "lineNumber": 0,
+          "columnNumber": 73164
+        },
+        {
+          "ms": 6.59,
+          "functionName": "F",
+          "scriptId": "8",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 6.543,
+          "functionName": "query",
+          "scriptId": "25",
+          "url": "",
+          "lineNumber": 5866,
+          "columnNumber": 20
+        },
+        {
+          "ms": 6.492,
+          "functionName": "push.Object.defineProperty.value",
+          "scriptId": "12",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "lineNumber": 0,
+          "columnNumber": 1228
+        },
+        {
+          "ms": 6.45,
+          "functionName": "F",
+          "scriptId": "8",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 6.439,
+          "functionName": "InjectedScript",
+          "scriptId": "25",
+          "url": "",
+          "lineNumber": 7019,
+          "columnNumber": 13
+        },
+        {
+          "ms": 6.377,
+          "functionName": "F",
+          "scriptId": "8",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 6.312,
+          "functionName": "h",
+          "scriptId": "12",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "lineNumber": 0,
+          "columnNumber": 225388
+        },
+        {
+          "ms": 6.246,
+          "functionName": "jy",
+          "scriptId": "12",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "lineNumber": 0,
+          "columnNumber": 152349
+        },
+        {
+          "ms": 6.146,
+          "functionName": "(garbage collector)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1
+        },
+        {
+          "ms": 6.122,
+          "functionName": "g.onmessage",
+          "scriptId": "49",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/1e68df9ue72n8.js",
+          "lineNumber": 0,
+          "columnNumber": 2707
+        },
+        {
+          "ms": 5.414,
+          "functionName": "jv",
+          "scriptId": "12",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "lineNumber": 0,
+          "columnNumber": 149982
+        },
+        {
+          "ms": 5.03,
+          "functionName": "F",
+          "scriptId": "8",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 5.009,
+          "functionName": "F",
+          "scriptId": "8",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 4.99,
+          "functionName": "F",
+          "scriptId": "8",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 4.935,
+          "functionName": "F",
+          "scriptId": "8",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 4.87,
+          "functionName": "F",
+          "scriptId": "8",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 4.86,
+          "functionName": "",
+          "scriptId": "8",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 9492
+        },
+        {
+          "ms": 4.855,
+          "functionName": "F",
+          "scriptId": "8",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 4.806,
+          "functionName": "",
+          "scriptId": "8",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 1
+        },
+        {
+          "ms": 4.681,
+          "functionName": "InjectedScript",
+          "scriptId": "44",
+          "url": "",
+          "lineNumber": 7019,
+          "columnNumber": 13
+        }
+      ]
+    },
+    {
+      "label": "final",
+      "method": "Real 4x CDP CPU throttling; localhost; mobile emulation; software WebGL; includes 6.5s rendering",
+      "scope": "Main-document script ResourceTiming and UI heap exclude worker dependencies/isolate. Worker stage measures are a separate execution domain, not algorithm speed comparisons.",
+      "mainScriptsEncodedBytes": 147270,
+      "mainScriptsDecodedBytes": 479538,
+      "mainHeapUsedBytes": 4636000,
+      "longTasks": [
+        {
+          "start": 111.79999999701977,
+          "duration": 65
+        },
+        {
+          "start": 772.1000000014901,
+          "duration": 370
+        }
+      ],
+      "measures": [
+        {
+          "name": "portrait:first-frame",
+          "duration": 377.80000000447035
+        },
+        {
+          "name": "worker:portrait:decode",
+          "duration": 7.100000001490116
+        },
+        {
+          "name": "worker:portrait:sampling",
+          "duration": 31.80000000447035
+        },
+        {
+          "name": "worker:portrait:native-context",
+          "duration": 8.899999998509884
+        },
+        {
+          "name": "worker:portrait:context",
+          "duration": 25
+        },
+        {
+          "name": "worker:portrait:three-constructor",
+          "duration": 16
+        },
+        {
+          "name": "worker:portrait:targets",
+          "duration": 23.399999998509884
+        },
+        {
+          "name": "worker:portrait:compile",
+          "duration": 23
+        }
+      ],
+      "topCpuSamples": [
+        {
+          "ms": 6352.054,
+          "functionName": "(idle)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1
+        },
+        {
+          "ms": 1104.585,
+          "functionName": "(program)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1
+        },
+        {
+          "ms": 107.422,
+          "functionName": "F",
+          "scriptId": "8",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 14.682,
+          "functionName": "",
+          "scriptId": "11",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "lineNumber": 0,
+          "columnNumber": 18954
+        },
+        {
+          "ms": 13.031,
+          "functionName": "ho",
+          "scriptId": "11",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "lineNumber": 0,
+          "columnNumber": 103250
+        },
+        {
+          "ms": 12.189,
+          "functionName": "(garbage collector)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1
+        },
+        {
+          "ms": 11.859,
+          "functionName": "F",
+          "scriptId": "8",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 10.593,
+          "functionName": "F",
+          "scriptId": "8",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 9.97,
+          "functionName": "",
+          "scriptId": "39",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/35vcry6lrz_dt.js",
+          "lineNumber": 0,
+          "columnNumber": 1534
+        },
+        {
+          "ms": 9.724,
+          "functionName": "F",
+          "scriptId": "8",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 9.603,
+          "functionName": "F",
+          "scriptId": "8",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 8.605,
+          "functionName": "g.onmessage",
+          "scriptId": "39",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/35vcry6lrz_dt.js",
+          "lineNumber": 0,
+          "columnNumber": 2707
+        },
+        {
+          "ms": 6.911,
+          "functionName": "b",
+          "scriptId": "10",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/41iwuadxkzfqg.js",
+          "lineNumber": 1,
+          "columnNumber": 93778
+        },
+        {
+          "ms": 6.617,
+          "functionName": "fz",
+          "scriptId": "11",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "lineNumber": 0,
+          "columnNumber": 73164
+        },
+        {
+          "ms": 6.539,
+          "functionName": "F",
+          "scriptId": "8",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 6.528,
+          "functionName": "appendChild",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1
+        },
+        {
+          "ms": 6.5,
+          "functionName": "InjectedScript",
+          "scriptId": "25",
+          "url": "",
+          "lineNumber": 7019,
+          "columnNumber": 13
+        },
+        {
+          "ms": 6.347,
+          "functionName": "query",
+          "scriptId": "25",
+          "url": "",
+          "lineNumber": 5866,
+          "columnNumber": 20
+        },
+        {
+          "ms": 6.052,
+          "functionName": "io",
+          "scriptId": "11",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "lineNumber": 0,
+          "columnNumber": 129163
+        },
+        {
+          "ms": 6.043,
+          "functionName": "jv",
+          "scriptId": "11",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "lineNumber": 0,
+          "columnNumber": 149982
+        },
+        {
+          "ms": 5.293,
+          "functionName": "jy",
+          "scriptId": "11",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "lineNumber": 0,
+          "columnNumber": 152349
+        },
+        {
+          "ms": 5.272,
+          "functionName": "registerChunk",
+          "scriptId": "8",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 10008
+        },
+        {
+          "ms": 5.189,
+          "functionName": "",
+          "scriptId": "11",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "lineNumber": 0,
+          "columnNumber": 161195
+        },
+        {
+          "ms": 5.03,
+          "functionName": "",
+          "scriptId": "8",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 1
+        },
+        {
+          "ms": 4.903,
+          "functionName": "F",
+          "scriptId": "8",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 4.836,
+          "functionName": "fetch",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1
+        },
+        {
+          "ms": 4.822,
+          "functionName": "F",
+          "scriptId": "8",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "lineNumber": 0,
+          "columnNumber": 6576
+        },
+        {
+          "ms": 4.672,
+          "functionName": "d3",
+          "scriptId": "11",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "lineNumber": 0,
+          "columnNumber": 56697
+        },
+        {
+          "ms": 4.614,
+          "functionName": "io",
+          "scriptId": "11",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2daevqw12taeb.js",
+          "lineNumber": 0,
+          "columnNumber": 129163
+        },
+        {
+          "ms": 4.487,
+          "functionName": "evaluate",
+          "scriptId": "26",
+          "url": "",
+          "lineNumber": 363,
+          "columnNumber": 10
+        }
+      ]
+    }
+  ]
+}

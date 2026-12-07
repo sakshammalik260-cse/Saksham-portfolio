@@ -3,6 +3,11 @@ import { loadPortraitPixels, decodePortraitBlob } from "./load-pixels";
 import { samplePortrait } from "./sampling";
 import { chooseParticleCount, portraitConfig } from "./config";
 import { pointerToWorld } from "./interaction";
+import {
+  observeParticleScroll,
+  particleSurface,
+  setSceneActive,
+} from "./scroll";
 
 /** Compatibility path when transferControlToOffscreen / Worker is unavailable. */
 export async function mountPortrait(
@@ -10,7 +15,7 @@ export async function mountPortrait(
   signal: AbortSignal,
   blob?: Blob,
 ): Promise<() => void> {
-  const surface = host.querySelector<HTMLElement>(".portrait-renderer");
+  const surface = particleSurface();
   if (!surface || signal.aborted) return () => {};
   const pixels = blob
     ? await decodePortraitBlob(blob, signal)
@@ -35,11 +40,13 @@ export async function mountPortrait(
   let runtime: PortraitRuntime;
   let disposed = false;
   const removers: (() => void)[] = [];
+  let cleanupScroll = () => {};
+  let visible = false;
   const dispose = () => {
     if (disposed) return;
     disposed = true;
-    resizeObserver.disconnect();
-    intersectionObserver.disconnect();
+    cleanupScroll();
+    setSceneActive(false);
     removers.forEach((remove) => remove());
     runtime?.dispose();
     canvas.remove();
@@ -53,34 +60,12 @@ export async function mountPortrait(
       host.dataset.reason = reason;
     }
   };
-  const size = () => {
-    const { width, height } = surface.getBoundingClientRect();
-    runtime?.resize(width, height, devicePixelRatio || 1);
-  };
-  const resizeObserver = new ResizeObserver(size);
-  const rect = surface.getBoundingClientRect();
-  let visible = rect.bottom > 0 && rect.top < innerHeight;
-  const reconcile = () => {
-    const running = visible && !document.hidden;
-    runtime?.setVisible(running);
-    host.dataset.running = String(running);
-    if (!running && host.dataset.status === "ready")
-      host.dataset.status = "paused";
-    if (running && host.dataset.status === "paused")
-      host.dataset.status = "ready";
-  };
-  const intersectionObserver = new IntersectionObserver(
-    (entries) => {
-      visible = Boolean(entries[0]?.isIntersecting);
-      reconcile();
-    },
-    { threshold: 0.01 },
-  );
   try {
     runtime = new PortraitRuntime(canvas, cloud, {
       ready: (assembly) => {
         host.dataset.status = visible && !document.hidden ? "ready" : "paused";
         host.dataset.assembly = assembly;
+        setSceneActive(true);
       },
       metrics: (m) => {
         host.dataset.fps = m.fps.toFixed(1);
@@ -89,6 +74,7 @@ export async function mountPortrait(
         host.dataset.drawCalls = String(m.drawCalls);
         host.dataset.influence = m.influence.toFixed(3);
         host.dataset.bufferBytes = String(m.bufferBytes);
+        host.dataset.renderedProgress = m.progress.toFixed(4);
         host.dispatchEvent(new CustomEvent("portrait:metrics", { detail: m }));
       },
       failure: fail,
@@ -105,6 +91,7 @@ export async function mountPortrait(
     removers.push(() => host.removeEventListener(name, handler));
   };
   const move = (event: PointerEvent) => {
+    if (Number(host.dataset.progress || 0) > 0.01) return;
     const r = surface.getBoundingClientRect(),
       worldHeight = Math.max(2.2, (2.03 * r.height) / r.width);
     const [x, y] = pointerToWorld(
@@ -128,20 +115,23 @@ export async function mountPortrait(
   listen("pointerup", (event) => {
     if (event.pointerType !== "mouse") leave();
   });
-  document.addEventListener("visibilitychange", reconcile);
-  removers.push(() =>
-    document.removeEventListener("visibilitychange", reconcile),
-  );
   signal.addEventListener("abort", dispose, { once: true });
   removers.push(() => signal.removeEventListener("abort", dispose));
   host.dataset.count = String(cloud.count);
   host.dataset.resources = "allocated";
   host.dataset.preparation = "main";
   host.dataset.backend = "main";
-  size();
-  resizeObserver.observe(surface);
-  intersectionObserver.observe(surface);
-  reconcile();
+  cleanupScroll = observeParticleScroll(host, surface, {
+    scroll: (progress) => runtime.setScroll(progress),
+    resize: (size) => runtime.resize(size.width, size.height, size.dpr),
+    visible: (value) => {
+      visible = value;
+      runtime.setVisible(value);
+      host.dataset.running = String(value);
+      if (host.dataset.status === "ready" || host.dataset.status === "paused")
+        host.dataset.status = value ? "ready" : "paused";
+    },
+  });
   try {
     await runtime.initialize();
   } catch {

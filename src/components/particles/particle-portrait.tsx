@@ -16,7 +16,7 @@ export function ParticlePortrait() {
       <span className="portrait-index mono" aria-hidden="true">
         FIG. 01 / HUMAN, THEN DIGITAL
       </span>
-      <div className="portrait-renderer" aria-hidden="true" />
+      <div className="portrait-anchor" aria-hidden="true" />
       {/* Optimized fixed WebP is already 21KB; no client image loader is required. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img

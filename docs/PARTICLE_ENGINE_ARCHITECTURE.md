@@ -1,18 +1,32 @@
 # Particle engine architecture
 
+## Phase 3 persistent morph scene
+
+The home Server Component mounts one aria-hidden fixed layer and keeps the original hero figure as a stable layout/static-image anchor. Section asides reserve visual slots before initialization, avoiding layout shifts. Main content remains independent HTML. At large widths slots occupy the editorial column; narrow layouts allocate a separate row. Work/Open source permit a faint atmospheric underlay; desktop content panels are opaque, while narrow-layout copy uses a 78% black underlay so intermediate forms remain visible without compromising contrast.
+
+`targets.ts` generates deterministic, prefix-stable constellation/atmosphere/wave/SM position arrays once in the renderer's owning execution context. Portrait positions and original dispersed buffer remain from the unchanged photo sampler. All use normalized Y-up coordinates. The scroll cloud scales the original dispersed positions to a bounded field; the original unscaled buffer still drives initial portrait assembly. SM is sampled from vector strokes, with cubic Bezier S and polyline M weighted by arc length. There is no font, image or external asset request. Exported sphere directions prepare a geometric contract for Phase 4; there are no interactive nodes.
+
+`morph.ts` owns absolute scroll mapping and cubic smoothstep. `scroll.ts` observes passive native scrolling, caches section/slot geometry on resize, coalesces scroll events to one RAF, and sends scalar progress. Repeated atmosphere/wave keyframes hold those forms across Open source/Education. The final keyframe is bounded by native maximum scroll. Framing uses composited translation/uniform scaling of a constant-size canvas; only viewport/layout resize updates the GL backbuffer. No wheel/touch interception, scroll position writes or React frame state occurs in production.
+
+`runtime.ts` adds four static vec3 attributes to the existing five attributes: nine total, within the [OpenGL ES 3.0 minimum of 16 attribute slots](https://registry.khronos.org/OpenGL/specs/es/3.0/GLSL_ES_Specification_3.00.pdf#page=90). One geometry/material/Points draw remains. The shader mixes adjacent targets with `t*t*(3-2*t)` and uniform progress 0–5; no CPU particle interpolation, buffer upload or inter-thread buffer transfer occurs each frame. Tone/opacity blends preserve hero shading and restrain other forms. Assembly, bounded spring pointer controls, adaptive density/DPR and async compilation remain.
+
+Static attribute storage is now 88 bytes per initial particle (40 original + 48 morph): 7,392,000 bytes at 84,000 / 1,584,000 at 18,000, on both CPU and corresponding GPU attributes. This excludes renderer/driver/isolate memory. Reducing draw range does not free attribute allocation. Target generation is timed separately. All arrays belong to their renderer; mobile retains OffscreenCanvas worker ownership, desktop/compatibility retain main-thread rendering. Worker `scroll` commands retain latest progress during asynchronous startup. One-second metrics acknowledge rendered progress without per-frame DOM messages.
+
+Visibility now follows the persistent scene bounds and document visibility rather than the old hero IntersectionObserver. Cleanup removes scroll/resize/visibility listeners, cancels the coalesced RAF, disconnects layout observers, disposes all geometry/material/context resources and terminates the worker. Reduced motion and failures hide the global layer and retain the original server-rendered photograph. See PHASE_3_REPORT.md for executed checks, visual evidence and measured limitations; historical reports below describe their original phase.
+
 ## Phase 2.1 rendering ownership
 
 The server renders the figure and its unchanged optimized WebP directly; a small client controller owns preferences and lifecycle. The image remains visible until an actual rendered frame is submitted. No delayed loader, interaction gate or audit-specific path is used.
 
 The DOM bridge chooses ordinary device capabilities: coarse-pointer/narrow layouts use a dedicated OffscreenCanvas worker when supported. Desktop and unsupported/constructor-blocked worker environments use the main-thread compatibility renderer. An all-worker desktop experiment showed compositor overhead in this software-rendered environment, so desktop retains its original execution policy.
 
-Both paths use the same DOM-independent PortraitRuntime, original GLSL, sampling function, seed, particle budgets, camera framing and spring parameters. The mobile worker owns image decoding, seeded buffer generation, WebGL context/Three initialization, compilation and its RAF loop. The main thread handles passive pointer messages, resize/intersection/visibility events and coarse status/metrics messages. It does not render frames or generate mobile particle buffers.
+Both paths use the same DOM-independent PortraitRuntime, original GLSL, sampling function, seed, particle budgets, camera framing and spring parameters. The mobile worker owns image decoding, seeded buffer generation, WebGL context/Three initialization, compilation and its RAF loop, consistent with [OffscreenCanvas worker rendering](https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas). The main thread handles passive pointer messages, resize/intersection/visibility events and coarse status/metrics messages. It does not render frames or generate mobile particle buffers.
 
 Worker commands are typed; latest size/pointer/visibility values are retained during asynchronous initialization. Shutdown disposes GPU objects, acknowledges disposal and closes the worker, with a 200ms termination watchdog. Reduced-motion changes, cancellation and context loss retain the existing recognizable static fallback. Timings carry the worker time origin so copied diagnostic measures align with actual stage timestamps.
 
-No depth/stencil attachment is requested: the material already disables depth testing/writes. GPU content remains one Points object, one geometry, one program and one draw call. Vertex buffers remain exactly 40 bytes per initial particle: 3,360,000 desktop / 720,000 mobile. This is buffer storage, not total driver memory. The worker adds an isolate; reduced main-thread heap is not a claim of reduced total memory.
+No depth/stencil attachment is requested: the material already disables depth testing/writes. GPU content remains one Points object, one geometry, one program and one draw call. At Phase 2.1, vertex buffers used exactly 40 bytes per initial particle: 3,360,000 desktop / 720,000 mobile. This is buffer storage, not total driver memory. The worker adds an isolate; reduced main-thread heap is not a claim of reduced total memory.
 
-See PHASE_2_1_REPORT.md and evidence/phase21 for comparative traces, all audit runs, screenshots and remaining bottlenecks. Phase 3 is not implemented.
+See PHASE_2_1_REPORT.md and evidence/phase21 for historical comparative traces, audit runs, screenshots and startup bottlenecks.
 
 ## Phase 2 foundation (retained)
 
@@ -27,7 +41,7 @@ Crop [610,0,1200,650], proportional resize to 472 x 520. Outputs: alpha PNG samp
 ## Sampling and future target contract
 
 PixelSource carries dimensions and RGBA bytes. Reject alpha below .2. Weight each pixel by alpha*(.22 + .7*luminance + .8*edge), where edge is the clamped horizontal/vertical luminance difference. A cumulative distribution/binary search and seeded Mulberry32 (260) choose samples. Subpixel jitter removes grid patterns; nonzero dark-pixel weight retains hair.
-ParticleCloud uses Float32Array buffers for positions, dispersed positions, tones (luminance/alpha), sizes and seeds. Height is normalized to 2, Y upwards, X corrected for aspect ratio, Z a small luminance/seeded variation. Prefix stability allows draw-range reduction without reshuffling. Future morph targets must preserve count and coordinate conventions; no scroll morphing is implemented.
+ParticleCloud uses Float32Array buffers for positions, dispersed positions, tones (luminance/alpha), sizes and seeds. Height is normalized to 2, Y upwards, X corrected for aspect ratio, Z a small luminance/seeded variation. Prefix stability allows draw-range reduction without reshuffling. Phase 3 targets preserve these count/coordinate conventions.
 
 ## Interaction mathematics
 
@@ -49,4 +63,4 @@ Abort/generation guards handle late imports, fetches and unmount. Cleanup cancel
 ## Accessibility
 
 Static processed image and descriptive alt text ship in server HTML. Canvas is decorative and aria-hidden. Reduced motion skips the heavy engine; live preference changes dispose it. Unsupported WebGL2, initialization/render/image failures, context loss and sustained poor rendering retain the fallback. No-JS HTML remains complete.
-See PHASE_2_REPORT.md and evidence/phase2 for measured results and screenshots. Software-rendered headless Chromium is not a physical mobile GPU. Full-page persistence remains Phase 3 work.
+See PHASE_2_REPORT.md and evidence/phase2 for historical measured results and screenshots. Software-rendered headless Chromium is not a physical mobile GPU. Full-page persistence is implemented in Phase 3 as described above.

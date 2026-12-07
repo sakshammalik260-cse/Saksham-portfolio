@@ -2,7 +2,9 @@
 
 **FROM PARTICLES TO PURPOSE ? V1.0**
 
-A cinematic monochrome developer portfolio for Saksham Malik. Phase 2 adds an actual-photograph GPU particle portrait with assembly, mouse/touch repulsion, reconstruction, adaptive quality and static fallbacks. Scroll morphing, constellation, project cards/case studies, live GitHub integration and an approved downloadable resume are **not implemented**.
+A cinematic monochrome developer portfolio for Saksham Malik. Phase 3 extends the photograph-based GPU portrait into native-scroll synchronized cloud, constellation, atmosphere, wave and SM forms. Hero interaction, adaptive quality, mobile OffscreenCanvas rendering and static fallbacks remain. Clickable skill nodes, interactive project cards, live GitHub integration and an approved downloadable resume are **not implemented**.
+
+Engineering report, screenshots, performance evidence and limitations: [Phase 3 report](docs/PHASE_3_REPORT.md).
 
 ## Local development
 
@@ -59,3 +61,5 @@ With a production server running, node scripts/capture-portrait.mjs captures des
 ## Performance profiling
 
 Run node scripts/profile-portrait.mjs LABEL against the production preview to save a real 4x-CPU CDP profile, browser trace and summary in ignored tmp/phase21. Set EVIDENCE_DIR to docs/evidence/phase21 when using capture-portrait.mjs. Main-thread Resource Timing bytes exclude worker subresources; full audit network evidence is reported separately. See Phase 2.1 report for exact Lighthouse settings, all results, hardware/emulation limits and target status.
+
+Phase 3 evidence: `node scripts/capture-morph.mjs --video`. Browser acceptance on this software-rendered host: `pnpm.cmd test:e2e --workers=1`.

@@ -26,3 +26,11 @@ Pillow checks deterministic processing, upright dimensions, grayscale, mask/land
 ## Phase 2.1 coverage
 
 All original cases are retained. Pixel assertions decode actual composited canvas PNGs rather than calling getContext on a transferred HTML canvas. Context-loss injection targets the owning worker GL context or main GL context. Additional cases verify device backend selection, buffer budgets, worker termination on preference change and interactive compatibility for unavailable/blocked workers. Test-only PNG decoding adds no production dependency. Profiling uses matched fresh browser contexts and serial audits; summaries distinguish Lighthouse simulation from real CDP 4x throttling, main heap from total memory, and submission cadence from GPU completion.
+
+## Phase 3 coverage
+
+Unit cases cover deterministic/prefix-stable targets, bounds, spherical radius, both monogram letters, absolute scroll mapping, repeated stages, clamping and reversibility. Browser tests exercise all six actual rendered targets forward/reverse, canvas/worker identity, rendered-progress acknowledgements, direct hash startup, rapid direction changes, resizing, native keyboard scrolling and reduced-motion observer teardown. Original shell, portrait interaction/touch, compatibility, failure/context-loss and cleanup cases remain. The old hero-offscreen pause case now tests hidden-page pause because the canvas persists throughout the page; document visibility is simulated explicitly in that fixture.
+
+Run GPU/browser acceptance serially (`pnpm.cmd test:e2e --workers=1`) on this software-rendered host. A parallel run's trace showed adaptive count changing 84000 to 54600 during portrait pixel comparison under competing SwiftShader renderers; adaptation and pixel thresholds remain unchanged. New morph image assertions use viewport-clipped screenshots with opaque content masked, so oversized atmospheric surfaces cannot cause screenshot-driven viewport resizing. Rendering measurements and Lighthouse run separately without competing browsers. Video capture is visual evidence, not a frame-rate benchmark.
+
+Phase 3 midpoint coverage compares screenshots with the actual particle layer shown/hidden, verifying that long narrow-layout copy cannot completely occlude the transition. Final outcomes and performance acceptance limits are in PHASE_3_REPORT.md.

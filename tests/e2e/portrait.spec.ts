@@ -125,7 +125,7 @@ test("unsupported WebGL shows the fallback", async ({ page }) => {
   await expect(portrait.getByRole("img")).toHaveCSS("opacity", "1");
 });
 
-test("context-loss teardown and offscreen animation pause", async ({
+test("context-loss teardown and hidden-page animation pause", async ({
   page,
 }) => {
   await page.goto("/");
@@ -134,12 +134,25 @@ test("context-loss teardown and offscreen animation pause", async ({
   await expect(portrait).toHaveAttribute("data-status", "ready", {
     timeout: 20000,
   });
-  await page.locator("#contact").scrollIntoViewIfNeeded();
+  // Phase 3 persists beyond the hero; the pause contract now follows scene/page visibility.
+  await page.evaluate(() => {
+    Object.defineProperty(document, "hidden", {
+      configurable: true,
+      value: true,
+    });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
   await expect(portrait).toHaveAttribute("data-running", "false");
   const stopped = await portrait.getAttribute("data-frames");
   await page.waitForTimeout(400);
   expect(await portrait.getAttribute("data-frames")).toBe(stopped);
-  await portrait.scrollIntoViewIfNeeded();
+  await page.evaluate(() => {
+    Object.defineProperty(document, "hidden", {
+      configurable: true,
+      value: false,
+    });
+    document.dispatchEvent(new Event("visibilitychange"));
+  });
   await expect(portrait).toHaveAttribute("data-running", "true");
   const worker = page.workers()[0];
   if (worker) {

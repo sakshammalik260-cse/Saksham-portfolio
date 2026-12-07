@@ -19,9 +19,9 @@ Next.js App Router with Server Components. Root layout owns navigation/footer an
 
 Implemented modules: components/particles, features/portrait and shaders/portrait.ts. Reserved directories remain for constellation, projects, GitHub/portfolio features and hooks. Extract components when their behavior grows rather than filling empty architecture.
 
-## Planned rendering boundary
+## Rendering boundary
 
-Phase 2 has one lazy-loaded hero scene with deterministic pixel sampling, shader displacement and explicit disposal. Full-page persistence at layout level remains planned for Phase 3. Independent simulation buffers and target generators feed rendering; scroll orchestration supplies normalized reversible phase progress. Server content remains complete underneath. No frame-level React updates.
+Phase 2 has one lazy-loaded hero scene with deterministic pixel sampling, shader displacement and explicit disposal. Phase 3 now mounts one persistent fixed home-page canvas, moving it between server-reserved visual slots with native absolute scroll. Independent simulation buffers and target generators feed rendering; scroll orchestration supplies normalized reversible phase progress. Server content remains complete underneath. No frame-level React updates.
 
 ## Planned GitHub adapter
 

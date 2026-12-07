@@ -2,6 +2,8 @@ import { chromium, expect } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
 
 const fresh = process.argv.includes("--fresh-browser");
+const directory = process.env.EVIDENCE_DIR || "docs/evidence/phase21";
+const baselineSha = process.env.BASELINE_SHA || "898cb1a";
 const sharedBrowser = fresh ? undefined : await chromium.launch();
 const rounds = [];
 try {
@@ -41,15 +43,13 @@ try {
 } finally {
   await sharedBrowser?.close();
 }
-await mkdir("docs/evidence/phase21", { recursive: true });
+await mkdir(directory, { recursive: true });
 await writeFile(
-  fresh
-    ? "docs/evidence/phase21/cadence-ab-fresh.json"
-    : "docs/evidence/phase21/cadence-ab.json",
+  fresh ? `${directory}/cadence-ab-fresh.json` : `${directory}/cadence-ab.json`,
   JSON.stringify(
     {
       measuredAt: new Date().toISOString(),
-      method: `Sequential A/B/A/B; ${fresh ? "fresh Chromium process per round" : "one Chromium process"}; same 1440x1000 viewport; 5.5s after assembly; no concurrent renderers. Baseline is git archive 898cb1a.`,
+      method: `Sequential A/B/A/B; ${fresh ? "fresh Chromium process per round" : "one Chromium process"}; same 1440x1000 viewport; 5.5s after assembly; no concurrent renderers. Baseline is git archive ${baselineSha}.`,
       rounds,
     },
     null,

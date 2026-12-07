@@ -1,7 +1,8 @@
 import { chromium, devices } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
 const label = process.argv[2] || "profile";
-await mkdir("tmp/phase21", { recursive: true });
+const directory = process.env.PROFILE_DIR || "tmp/phase21";
+await mkdir(directory, { recursive: true });
 const browser = await chromium.launch();
 const context = await browser.newContext({
   ...devices["Pixel 7"],
@@ -78,12 +79,12 @@ const summary = {
   top,
 };
 await writeFile(
-  "tmp/phase21/" + label + ".cpuprofile",
+  directory + "/" + label + ".cpuprofile",
   JSON.stringify(profile),
 );
-await writeFile("tmp/phase21/" + label + ".trace.json", trace);
+await writeFile(directory + "/" + label + ".trace.json", trace);
 await writeFile(
-  "tmp/phase21/" + label + ".summary.json",
+  directory + "/" + label + ".summary.json",
   JSON.stringify(summary, null, 2),
 );
 console.log(

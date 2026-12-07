@@ -1,0 +1,783 @@
+{
+  "method": "Sequential production Chromium/SwiftShader; 3.2s per stage, rAF cadence not GPU completion; Pixel 7 emulation is not physical hardware.",
+  "results": [
+    {
+      "device": "desktop",
+      "stage": "01-portrait",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": {
+        "testid": "particle-portrait",
+        "status": "ready",
+        "count": "84000",
+        "resources": "allocated",
+        "preparation": "main",
+        "backend": "main",
+        "progress": "0.0000",
+        "stage": "PORTRAIT",
+        "running": "true",
+        "assembly": "complete",
+        "fps": "54.1",
+        "frames": "342",
+        "drawCalls": "1",
+        "influence": "0.000",
+        "bufferBytes": "7392000",
+        "renderedProgress": "0.0000"
+      },
+      "metrics": [
+        {
+          "fps": 57,
+          "count": 84000,
+          "frames": 169,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        },
+        {
+          "fps": 60.00393468424162,
+          "count": 84000,
+          "frames": 230,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        },
+        {
+          "fps": 56.069250442651956,
+          "count": 84000,
+          "frames": 287,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 0
+        }
+      ],
+      "errors": [],
+      "sameCanvas": true
+    },
+    {
+      "device": "desktop",
+      "stage": "02-dispersed",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": {
+        "testid": "particle-portrait",
+        "status": "ready",
+        "count": "84000",
+        "resources": "allocated",
+        "preparation": "main",
+        "backend": "main",
+        "progress": "1.0000",
+        "stage": "DISPERSED",
+        "running": "true",
+        "assembly": "complete",
+        "fps": "58.0",
+        "frames": "629",
+        "drawCalls": "1",
+        "influence": "0.000",
+        "bufferBytes": "7392000",
+        "renderedProgress": "1.0000"
+      },
+      "metrics": [
+        {
+          "fps": 57,
+          "count": 84000,
+          "frames": 454,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 1
+        },
+        {
+          "fps": 56.069250442651956,
+          "count": 84000,
+          "frames": 511,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 1
+        },
+        {
+          "fps": 59.02026362384427,
+          "count": 84000,
+          "frames": 571,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 1
+        }
+      ],
+      "errors": [],
+      "sameCanvas": true
+    },
+    {
+      "device": "desktop",
+      "stage": "03-constellation",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": {
+        "testid": "particle-portrait",
+        "status": "ready",
+        "count": "84000",
+        "resources": "allocated",
+        "preparation": "main",
+        "backend": "main",
+        "progress": "2.0002",
+        "stage": "CONSTELLATION",
+        "running": "true",
+        "assembly": "complete",
+        "fps": "54.2",
+        "frames": "899",
+        "drawCalls": "1",
+        "influence": "0.000",
+        "bufferBytes": "7392000",
+        "renderedProgress": "2.0002"
+      },
+      "metrics": [
+        {
+          "fps": 54.10190832185715,
+          "count": 84000,
+          "frames": 739,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 2.000183025240845
+        },
+        {
+          "fps": 50.162289760991406,
+          "count": 84000,
+          "frames": 790,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 2.000183025240845
+        },
+        {
+          "fps": 52.13456620106244,
+          "count": 84000,
+          "frames": 843,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 2.000183025240845
+        }
+      ],
+      "errors": [],
+      "sameCanvas": true
+    },
+    {
+      "device": "desktop",
+      "stage": "04-atmosphere",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": {
+        "testid": "particle-portrait",
+        "status": "ready",
+        "count": "84000",
+        "resources": "allocated",
+        "preparation": "main",
+        "backend": "main",
+        "progress": "3.0000",
+        "stage": "ATMOSPHERE",
+        "running": "true",
+        "assembly": "complete",
+        "fps": "55.0",
+        "frames": "1177",
+        "drawCalls": "1",
+        "influence": "0.000",
+        "bufferBytes": "7392000",
+        "renderedProgress": "3.0000"
+      },
+      "metrics": [
+        {
+          "fps": 56,
+          "count": 84000,
+          "frames": 1011,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 3
+        },
+        {
+          "fps": 57,
+          "count": 84000,
+          "frames": 1068,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 3
+        },
+        {
+          "fps": 53.123462862764384,
+          "count": 84000,
+          "frames": 1122,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 3
+        }
+      ],
+      "errors": [],
+      "sameCanvas": true
+    },
+    {
+      "device": "desktop",
+      "stage": "05-wave",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": {
+        "testid": "particle-portrait",
+        "status": "ready",
+        "count": "84000",
+        "resources": "allocated",
+        "preparation": "main",
+        "backend": "main",
+        "progress": "4.0000",
+        "stage": "WAVE",
+        "running": "true",
+        "assembly": "complete",
+        "fps": "55.1",
+        "frames": "1449",
+        "drawCalls": "1",
+        "influence": "0.000",
+        "bufferBytes": "7392000",
+        "renderedProgress": "4.0000"
+      },
+      "metrics": [
+        {
+          "fps": 59.02026362384406,
+          "count": 84000,
+          "frames": 1333,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 4
+        },
+        {
+          "fps": 59.01445854234283,
+          "count": 84000,
+          "frames": 1393,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 4
+        },
+        {
+          "fps": 55.08557938225465,
+          "count": 84000,
+          "frames": 1449,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 4
+        }
+      ],
+      "errors": [],
+      "sameCanvas": true
+    },
+    {
+      "device": "desktop",
+      "stage": "06-monogram",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "state": {
+        "testid": "particle-portrait",
+        "status": "ready",
+        "count": "84000",
+        "resources": "allocated",
+        "preparation": "main",
+        "backend": "main",
+        "progress": "5.0000",
+        "stage": "MONOGRAM",
+        "running": "true",
+        "assembly": "complete",
+        "fps": "57.1",
+        "frames": "1745",
+        "drawCalls": "1",
+        "influence": "0.000",
+        "bufferBytes": "7392000",
+        "renderedProgress": "5.0000"
+      },
+      "metrics": [
+        {
+          "fps": 59.026069847515984,
+          "count": 84000,
+          "frames": 1568,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 5
+        },
+        {
+          "fps": 59,
+          "count": 84000,
+          "frames": 1627,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 5
+        },
+        {
+          "fps": 59.01445854234283,
+          "count": 84000,
+          "frames": 1687,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 7392000,
+          "width": 576,
+          "height": 587,
+          "progress": 5
+        }
+      ],
+      "errors": [],
+      "sameCanvas": true
+    },
+    {
+      "device": "mobile",
+      "stage": "01-portrait",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": {
+        "testid": "particle-portrait",
+        "status": "ready",
+        "count": "18000",
+        "resources": "allocated",
+        "preparation": "worker",
+        "backend": "worker",
+        "progress": "0.0000",
+        "stage": "PORTRAIT",
+        "running": "true",
+        "assembly": "complete",
+        "fps": "60.0",
+        "frames": "298",
+        "drawCalls": "1",
+        "influence": "0.000",
+        "bufferBytes": "1584000",
+        "renderedProgress": "0.0000"
+      },
+      "metrics": [
+        {
+          "fps": 59.02026362384418,
+          "count": 18000,
+          "frames": 118,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 0
+        },
+        {
+          "fps": 58.03659256344679,
+          "count": 18000,
+          "frames": 177,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 0
+        },
+        {
+          "fps": 60.00393468424159,
+          "count": 18000,
+          "frames": 238,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 0
+        },
+        {
+          "fps": 60,
+          "count": 18000,
+          "frames": 298,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 0
+        }
+      ],
+      "errors": [],
+      "sameCanvas": true
+    },
+    {
+      "device": "mobile",
+      "stage": "02-dispersed",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": {
+        "testid": "particle-portrait",
+        "status": "ready",
+        "count": "18000",
+        "resources": "allocated",
+        "preparation": "worker",
+        "backend": "worker",
+        "progress": "1.0004",
+        "stage": "DISPERSED",
+        "running": "true",
+        "assembly": "complete",
+        "fps": "60.0",
+        "frames": "539",
+        "drawCalls": "1",
+        "influence": "0.000",
+        "bufferBytes": "1584000",
+        "renderedProgress": "1.0004"
+      },
+      "metrics": [
+        {
+          "fps": 60,
+          "count": 18000,
+          "frames": 417,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 1.0003740974898059
+        },
+        {
+          "fps": 60.00393468424157,
+          "count": 18000,
+          "frames": 478,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 1.0003740974898059
+        },
+        {
+          "fps": 60.00393468424157,
+          "count": 18000,
+          "frames": 539,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 1.0003740974898059
+        }
+      ],
+      "errors": [],
+      "sameCanvas": true
+    },
+    {
+      "device": "mobile",
+      "stage": "03-constellation",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": {
+        "testid": "particle-portrait",
+        "status": "ready",
+        "count": "18000",
+        "resources": "allocated",
+        "preparation": "worker",
+        "backend": "worker",
+        "progress": "2.0000",
+        "stage": "CONSTELLATION",
+        "running": "true",
+        "assembly": "complete",
+        "fps": "60.0",
+        "frames": "781",
+        "drawCalls": "1",
+        "influence": "0.000",
+        "bufferBytes": "1584000",
+        "renderedProgress": "2.0000"
+      },
+      "metrics": [
+        {
+          "fps": 60.00393468424157,
+          "count": 18000,
+          "frames": 661,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 1.9999625902510194
+        },
+        {
+          "fps": 60,
+          "count": 18000,
+          "frames": 721,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 1.9999625902510194
+        },
+        {
+          "fps": 60,
+          "count": 18000,
+          "frames": 781,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 1.9999625902510194
+        }
+      ],
+      "errors": [],
+      "sameCanvas": true
+    },
+    {
+      "device": "mobile",
+      "stage": "04-atmosphere",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": {
+        "testid": "particle-portrait",
+        "status": "ready",
+        "count": "18000",
+        "resources": "allocated",
+        "preparation": "worker",
+        "backend": "worker",
+        "progress": "3.0000",
+        "stage": "ATMOSPHERE",
+        "running": "true",
+        "assembly": "complete",
+        "fps": "60.0",
+        "frames": "1081",
+        "drawCalls": "1",
+        "influence": "0.000",
+        "bufferBytes": "1584000",
+        "renderedProgress": "3.0000"
+      },
+      "metrics": [
+        {
+          "fps": 60.00393468424157,
+          "count": 18000,
+          "frames": 901,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 3
+        },
+        {
+          "fps": 59,
+          "count": 18000,
+          "frames": 960,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 3
+        },
+        {
+          "fps": 60.00393468424157,
+          "count": 18000,
+          "frames": 1021,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 3
+        }
+      ],
+      "errors": [],
+      "sameCanvas": true
+    },
+    {
+      "device": "mobile",
+      "stage": "05-wave",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": {
+        "testid": "particle-portrait",
+        "status": "ready",
+        "count": "18000",
+        "resources": "allocated",
+        "preparation": "worker",
+        "backend": "worker",
+        "progress": "3.9993",
+        "stage": "WAVE",
+        "running": "true",
+        "assembly": "complete",
+        "fps": "60.0",
+        "frames": "1385",
+        "drawCalls": "1",
+        "influence": "0.000",
+        "bufferBytes": "1584000",
+        "renderedProgress": "3.9993"
+      },
+      "metrics": [
+        {
+          "fps": 60.00393468424146,
+          "count": 18000,
+          "frames": 1203,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 3.99925016871204
+        },
+        {
+          "fps": 60,
+          "count": 18000,
+          "frames": 1263,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 3.99925016871204
+        },
+        {
+          "fps": 60.00393468424168,
+          "count": 18000,
+          "frames": 1324,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 3.99925016871204
+        },
+        {
+          "fps": 60.00393468424168,
+          "count": 18000,
+          "frames": 1385,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 3.99925016871204
+        }
+      ],
+      "errors": [],
+      "sameCanvas": true
+    },
+    {
+      "device": "mobile",
+      "stage": "06-monogram",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "state": {
+        "testid": "particle-portrait",
+        "status": "ready",
+        "count": "18000",
+        "resources": "allocated",
+        "preparation": "worker",
+        "backend": "worker",
+        "progress": "5.0000",
+        "stage": "MONOGRAM",
+        "running": "true",
+        "assembly": "complete",
+        "fps": "60.0",
+        "frames": "1627",
+        "drawCalls": "1",
+        "influence": "0.000",
+        "bufferBytes": "1584000",
+        "renderedProgress": "5.0000"
+      },
+      "metrics": [
+        {
+          "fps": 60.00393468424146,
+          "count": 18000,
+          "frames": 1506,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 5
+        },
+        {
+          "fps": 60.00393468424168,
+          "count": 18000,
+          "frames": 1567,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 5
+        },
+        {
+          "fps": 60,
+          "count": 18000,
+          "frames": 1627,
+          "drawCalls": 1,
+          "influence": 0,
+          "bufferBytes": 1584000,
+          "width": 612,
+          "height": 590,
+          "progress": 5
+        }
+      ],
+      "errors": [],
+      "sameCanvas": true
+    }
+  ]
+}

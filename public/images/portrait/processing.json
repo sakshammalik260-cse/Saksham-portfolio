@@ -1,0 +1,21 @@
+{
+  "sourceSha256": "7c55d6b47c861cf3344ae79dc5e719f160b2b7264d6df2a1f2d386580f852e30",
+  "orientedSize": [
+    1599,
+    899
+  ],
+  "size": [
+    472,
+    520
+  ],
+  "mode": "RGBA",
+  "pillow": "12.3.0",
+  "crop": [
+    610,
+    0,
+    1200,
+    650
+  ],
+  "rotation": "ROTATE_90",
+  "method": "Global grayscale/gamma, hand-traced alpha mask, neck fade; no generated or retouched facial features."
+}

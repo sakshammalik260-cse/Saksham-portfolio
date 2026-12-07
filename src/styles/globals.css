@@ -197,37 +197,76 @@ h1 > span {
   font-size: 0.5rem;
   color: var(--muted);
 }
+/* Portrait lifecycle is controlled by its isolated rendering engine. */
 .portrait-space {
   min-height: 440px;
-  height: min(60vh, 660px);
+  height: min(65vh, 680px);
   position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 1.5rem;
-  background: var(--color-graphite);
+  margin: 0;
+  background: var(--color-black);
+  isolation: isolate;
+  touch-action: pan-y;
+}
+.portrait-renderer {
+  position: absolute;
+  inset: 1.9rem 0 2rem;
+  opacity: 0;
+}
+.portrait-renderer canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.portrait-fallback {
+  position: absolute;
+  inset: 1.9rem 0 2rem;
+  width: 100%;
+  height: calc(100% - 3.9rem);
+  object-fit: contain;
+  padding: 4% 5%;
+}
+.portrait-space[data-status="ready"] .portrait-renderer,
+.portrait-space[data-status="paused"] .portrait-renderer {
+  opacity: 1;
+}
+.portrait-space[data-status="ready"] .portrait-fallback,
+.portrait-space[data-status="paused"] .portrait-fallback {
+  opacity: 0;
 }
 .portrait-index {
+  position: absolute;
+  top: 0;
+  left: 1rem;
   color: var(--muted);
   font-size: 0.55rem;
-}
-.portrait-type {
-  font-size: clamp(3rem, 5vw, 5.7rem);
-  letter-spacing: -0.065em;
-  line-height: 0.98;
-  font-weight: 400;
-  color: var(--color-silver);
-}
-.portrait-type em {
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
-  color: var(--color-white);
 }
 .portrait-caption {
-  font-size: 0.55rem;
-}
-.portrait-caption > span {
+  position: absolute;
+  bottom: 0;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.5rem;
   color: var(--muted);
+}
+.portrait-instruction {
+  visibility: hidden;
+}
+.portrait-space[data-status="ready"] .portrait-instruction {
+  visibility: visible;
+}
+.touch-instruction {
+  display: none;
+}
+@media (pointer: coarse) {
+  .touch-instruction {
+    display: inline;
+  }
+  .pointer-instruction {
+    display: none;
+  }
 }
 .corner {
   position: absolute;
@@ -424,11 +463,8 @@ h1 > span {
     font-size: clamp(4.7rem, 22vw, 8rem);
   }
   .portrait-space {
-    height: 310px;
-    min-height: 310px;
-  }
-  .portrait-type {
-    font-size: 3.5rem;
+    height: 400px;
+    min-height: 400px;
   }
   .hero-bottom {
     font-size: 0.5rem;

@@ -1,3 +1,4 @@
+import { ParticlePortrait } from "@/components/particles/particle-portrait";
 import { profile } from "@/content/portfolio";
 
 export function Hero() {
@@ -39,31 +40,7 @@ export function Hero() {
             </span>
           </div>
         </div>
-        <div
-          className="portrait-space"
-          role="img"
-          aria-label="Reserved space for the photograph-based interactive particle portrait, planned for Phase 2."
-        >
-          <span className="corner corner-tl" />
-          <span className="corner corner-tr" />
-          <span className="corner corner-bl" />
-          <span className="corner corner-br" />
-          <span className="portrait-index mono">
-            FIG. 01 / HUMAN, THEN DIGITAL
-          </span>
-          <div className="portrait-type" aria-hidden="true">
-            A mind
-            <br />
-            in the
-            <br />
-            <em>making.</em>
-          </div>
-          <span className="portrait-caption mono">
-            PARTICLE PORTRAIT
-            <br />
-            <span>STUDY IN PROGRESS — PHASE 02</span>
-          </span>
-        </div>
+        <ParticlePortrait />
       </div>
       <div className="hero-bottom mono">
         <span>IDEAS → SYSTEMS → IMPACT</span>

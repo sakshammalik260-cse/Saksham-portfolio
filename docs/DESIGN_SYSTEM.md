@@ -16,7 +16,7 @@ Tailwind 4 @theme in src/styles/globals.css is the source of truth.
 
 ## Type
 
-System Helvetica Neue / Helvetica / Arial provides an offline, zero-download sans foundation. Display name uses fluid clamp sizing, weight 500, tight tracking and .88 line height. Body uses at least 1rem, line height 1.8. Mono uses SFMono-Regular / Consolas / Liberation Mono for section indices and metadata. Georgia italic is restricted to the temporary editorial portrait reserve. Revisit a licensed self-hosted typeface only with a documented size budget.
+System Helvetica Neue / Helvetica / Arial provides an offline, zero-download sans foundation. Display name uses fluid clamp sizing, weight 500, tight tracking and .88 line height. Body uses at least 1rem, line height 1.8. Mono uses SFMono-Regular / Consolas / Liberation Mono for section indices and metadata. The temporary Phase 1 portrait reserve was replaced by the real-face monochrome particle portrait in Phase 2. Revisit a licensed self-hosted typeface only with a documented size budget.
 
 ## Layout and behavior
 
@@ -24,4 +24,4 @@ Maximum page width 1680px. Desktop hero is two columns; mobile stacks at 600px. 
 
 ## Motion
 
-Phase 1 has no animation system. Future supporting motion is restrained and subordinate to the four signature systems. Reduced-motion rules disable animation and transitions. No hover-only content or skill percentages. Reserved portrait typography is visibly labeled as a future phase, never a simulated photograph.
+Phase 2 implements only portrait assembly, repulsion and subtle idle motion. Future supporting motion is restrained and subordinate to the four signature systems. Reduced-motion rules disable animation and transitions. No hover-only content or skill percentages. The portrait uses black, small silver/white points and a processed grayscale fallback. Unrelated section styling is unchanged.

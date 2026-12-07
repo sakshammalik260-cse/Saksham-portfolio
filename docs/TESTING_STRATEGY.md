@@ -18,3 +18,7 @@ GitHub: timeout, pagination, rate limit, malformed payloads, cache/stale fallbac
 ## Performance
 
 Measure production output with Lighthouse where available; record environment, scores and limitations. Local browser timing is a smoke measurement, not field Core Web Vitals. Future visual phases require frame-time/device/battery investigation. Do not claim 60 FPS or a Lighthouse score without measured evidence. Manual keyboard, zoom, screen-reader and real-device checks remain necessary.
+
+## Phase 2 coverage
+
+Pillow checks deterministic processing, upright dimensions, grayscale, mask/landmark alpha and original preservation. Vitest covers seeded/prefix-stable sampling, finite/masked coordinates, rejected inputs, density tiers, spring settling and pointer mapping. Browser tests read actual rendered WebGL pixels, send trusted mobile touches, test native touch scrolling, reduced-motion changes, unsupported WebGL, image failure, context loss, pausing and disposal. Phase 1 checks remain intact. Capture script records screenshots and frame cadence; WebGL-enabled Lighthouse flags are required for animated-path measurements. Final actual outcomes and limitations are in PHASE_2_REPORT.md.

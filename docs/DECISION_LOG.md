@@ -28,3 +28,9 @@ Private assets ignored and kept outside public. Safe HTTPS social/source link he
 - npm registry package metadata and installed peer resolution.
 
 Network/tooling installs required sandbox escalation. Local PDF tooling is isolated in ignored .tools/pdf; intermediate page rendering lives in ignored tmp/pdfs. No source asset overwritten.
+
+## 2026-12-07 ? Phase 2
+
+User authorized the real-face portrait only and a local validated commit, stopping for visual approval. Used reproducible Pillow processing/hand-traced mask, no generated or retouched face. Three.js 0.187.0 and matching types pinned after registry checks. R3F 9.8.2 compatibility evaluated; direct Three.js chosen for explicit ownership of one Points object.
+After visual review, point coverage increased and repulsion reduced. Startup Lighthouse exposed native WebGL/context/shader preparation costs despite near-60 FPS steady state. Switched to compileAsync and added startup timing instrumentation. The inherited --disable-gpu audit tested fallback; animated audits use WebGL-enabled SwiftShader flags. Mobile lab startup target is not claimed achieved.
+Official references: https://threejs.org/docs/pages/WebGLRenderer, https://threejs.org/docs/pages/ShaderMaterial, https://r3f.docs.pmnd.rs/getting-started/installation. Phase 1 ESLint compatibility exception remains.

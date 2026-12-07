@@ -2,7 +2,7 @@
 
 ## Scope and review gates
 
-Design V1.0: FROM PARTICLES TO PURPOSE. Phase 1 is the current completed implementation scope; see docs/PROGRESS.md for actual checks. Stop after Phase 1 and its report. Future phases require a new instruction. Never deploy, buy a domain, push, or modify external repositories without authorization. Commit only when explicitly requested. The original brief explicitly requests a committed dependency lockfile; include it in the reviewed local foundation commit.
+Design V1.0: FROM PARTICLES TO PURPOSE. Phase 2 is authorized: actual-photograph interactive portrait only. Stop after its validated local commit and report for visual approval. Scroll morphing, constellation, project cards and GitHub integration require a new instruction. Never deploy, buy a domain, push, or modify external repositories without authorization. Commit only when explicitly requested. The Phase 2 brief explicitly requests a local commit after successful validation.
 
 ## Product and design
 
@@ -21,3 +21,7 @@ Use pnpm 10 and its lockfile, Next.js App Router, React, strict TypeScript and T
 Server Components by default. Browser-only animation modules must be isolated and loaded only when needed. No per-particle React state, no extra database or backend service. Dispose GPU resources/listeners, pause hidden scenes, cap DPR and adapt density. Reduced motion and failed WebGL require meaningful static fallbacks.
 Keep content, simulation, orchestration, rendering, APIs and presentation separate. Do not add empty speculative abstractions.
 Run pnpm typecheck, pnpm lint, pnpm format:check, pnpm test, pnpm build; then pnpm test:e2e against a production build. Tests must cover observable behavior. Do not claim unexecuted checks. Update docs and report limitations. Never delete unrelated files.
+
+## Portrait conventions
+
+Preserve assets/portrait.jpg byte-for-byte. Use scripts/prepare_portrait.py with pinned Pillow for non-generative derivation, inspect outputs and run scripts/test_portrait.py. No facial retouching or raw public photograph. Engine/sampling: features/portrait; GPU code: shaders/portrait.ts; React lifecycle: components/particles. Keep static fallback in server HTML. Read PARTICLE_ENGINE_ARCHITECTURE.md before extending. Name actual hardware/emulation for performance claims.

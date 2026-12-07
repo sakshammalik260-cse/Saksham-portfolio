@@ -4,7 +4,7 @@
 
 Build an immersive personal developer portfolio for Saksham Malik, a full-stack developer and aspiring AI/ML engineer in Bengaluru. Audience: engineering and AI/ML recruiters, maintainers, founders and collaborators. Design V1.0: FROM PARTICLES TO PURPOSE.
 
-## Authorized release slice
+## Initial Phase 1 release slice
 
 Phase 1 only: workspace/environment audit, private input inspection, compatible framework setup, modular boundaries, tokens/typography, accessible responsive shell, documentation and test foundation. No signature animation implementation. No deployment or push.
 
@@ -26,3 +26,7 @@ Semantic content remains usable without animation, native scroll, focus visibili
 ## Gates
 
 Preserve private source assets. Review updated resume before enabling download. Verify repositories before publishing cases. Obtain authorization before deployment, push or domain purchase.
+
+## Authorized Phase 2 slice
+
+User authorized the actual-photograph interactive portrait, derived assets, fallbacks, tests, performance measurement and a local commit. Stop for visual approval. Later animation/content phases remain deferred. Mobile startup performance is a measured target miss documented in PHASE_2_REPORT.md.

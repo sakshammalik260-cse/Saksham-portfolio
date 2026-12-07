@@ -1,0 +1,149 @@
+{
+  "measuredAt": "2026-12-07T13:50:56.675Z",
+  "origin": "http://127.0.0.1:3000",
+  "methodology": "Headless Chromium; sequential desktop/Pixel 7 emulation; 6.5 seconds after assembly; engine rAF cadence, not GPU timer queries or physical mobile hardware.",
+  "results": [
+    {
+      "name": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "dpr": 1,
+      "count": 84000,
+      "gpu": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "vendor": "Google Inc. (Google)",
+        "width": 576,
+        "height": 587
+      },
+      "startup": [
+        {
+          "name": "portrait:context",
+          "duration": 22.399999998509884
+        },
+        {
+          "name": "portrait:sampling",
+          "duration": 75.79999999701977
+        },
+        {
+          "name": "portrait:compile",
+          "duration": 13.799999997019768
+        }
+      ],
+      "metrics": [
+        {
+          "fps": 60.00983767830792,
+          "count": 84000,
+          "frames": 184,
+          "drawCalls": 1
+        },
+        {
+          "fps": 59.99400059994004,
+          "count": 84000,
+          "frames": 244,
+          "drawCalls": 1
+        },
+        {
+          "fps": 60.00983767830792,
+          "count": 84000,
+          "frames": 305,
+          "drawCalls": 1
+        },
+        {
+          "fps": 59.99400059993999,
+          "count": 84000,
+          "frames": 365,
+          "drawCalls": 1
+        },
+        {
+          "fps": 60.00983767830792,
+          "count": 84000,
+          "frames": 426,
+          "drawCalls": 1
+        },
+        {
+          "fps": 60,
+          "count": 84000,
+          "frames": 486,
+          "drawCalls": 1
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 2.625,
+      "count": 18000,
+      "gpu": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "vendor": "Google Inc. (Google)",
+        "width": 612,
+        "height": 590
+      },
+      "startup": [
+        {
+          "name": "portrait:context",
+          "duration": 17.80000000447035
+        },
+        {
+          "name": "portrait:sampling",
+          "duration": 23
+        },
+        {
+          "name": "portrait:compile",
+          "duration": 13.799999997019768
+        }
+      ],
+      "metrics": [
+        {
+          "fps": 60.00393468424158,
+          "count": 18000,
+          "frames": 124,
+          "drawCalls": 1
+        },
+        {
+          "fps": 60,
+          "count": 18000,
+          "frames": 184,
+          "drawCalls": 1
+        },
+        {
+          "fps": 60.00393468424162,
+          "count": 18000,
+          "frames": 245,
+          "drawCalls": 1
+        },
+        {
+          "fps": 60,
+          "count": 18000,
+          "frames": 305,
+          "drawCalls": 1
+        },
+        {
+          "fps": 60,
+          "count": 18000,
+          "frames": 365,
+          "drawCalls": 1
+        },
+        {
+          "fps": 60.00393468424157,
+          "count": 18000,
+          "frames": 426,
+          "drawCalls": 1
+        },
+        {
+          "fps": 60.00393468424157,
+          "count": 18000,
+          "frames": 487,
+          "drawCalls": 1
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

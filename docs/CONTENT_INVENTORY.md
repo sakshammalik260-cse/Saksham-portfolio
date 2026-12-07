@@ -35,3 +35,7 @@ User/resume report Google Fund My Crazy 2026 national Top 50 / rank 19 with City
 ## Resume review gate
 
 Prepare a separate ATS-friendly one-page update in Phase 7, using verified contributions and selected projects. Original remains untouched and private. Only an approved updated version may be linked in public/documents. See AGENTS.md for strict content/privacy restrictions.
+
+## Phase 2 asset update
+
+Original portrait remains private/unchanged. Approved processed alpha PNG and grayscale WebP now ship under public/images/portrait. Hero uses real photograph-derived points; fallback is the processed photograph. No project, award, contribution-status or resume claims were added.

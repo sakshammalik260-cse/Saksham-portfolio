@@ -14,3 +14,6 @@ tmp/
 # Private source assets must never be committed or served.
 assets/*
 !assets/.gitkeep
+
+__pycache__/
+*.pyc

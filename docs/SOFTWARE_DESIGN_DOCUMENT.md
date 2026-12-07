@@ -2,7 +2,7 @@
 
 ## Implemented
 
-Next.js App Router with Server Components. Root layout owns navigation/footer and global theme. Home composes a hero and small content sections. Typed source content is independent of presentation. No client state, external requests, animation loops or backend database.
+Next.js App Router with Server Components. Root layout owns navigation/footer and global theme. Home composes a hero and small content sections. Typed source content is independent of presentation. Phase 2 adds an isolated client portrait lifecycle and a lazy-loaded Three.js engine; no backend/database. Only approved derived local image assets are fetched.
 
 ## Boundaries
 
@@ -17,11 +17,11 @@ Next.js App Router with Server Components. Root layout owns navigation/footer an
 | public                          | Approved distributable assets               |
 | assets                          | Private originals                           |
 
-Reserved directories contain .gitkeep only, not fake implementations: components/particles, constellation, projects; features/github, portfolio; hooks; shaders. Extract components when their behavior grows rather than filling empty architecture.
+Implemented modules: components/particles, features/portrait and shaders/portrait.ts. Reserved directories remain for constellation, projects, GitHub/portfolio features and hooks. Extract components when their behavior grows rather than filling empty architecture.
 
 ## Planned rendering boundary
 
-A single client-only persistent scene at layout level, lazy loaded after meaningful HTML. Independent simulation buffers and target generators feed rendering; scroll orchestration supplies normalized reversible phase progress. Server content remains complete underneath. No frame-level React updates.
+Phase 2 has one lazy-loaded hero scene with deterministic pixel sampling, shader displacement and explicit disposal. Full-page persistence at layout level remains planned for Phase 3. Independent simulation buffers and target generators feed rendering; scroll orchestration supplies normalized reversible phase progress. Server content remains complete underneath. No frame-level React updates.
 
 ## Planned GitHub adapter
 

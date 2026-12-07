@@ -2,7 +2,7 @@
 
 **FROM PARTICLES TO PURPOSE ? V1.0**
 
-A cinematic monochrome developer portfolio for Saksham Malik. Phase 1 provides an accessible, server-rendered foundation and a restrained application shell. The four signature animations, project case studies, live GitHub integration and approved downloadable resume are **not implemented**.
+A cinematic monochrome developer portfolio for Saksham Malik. Phase 2 adds an actual-photograph GPU particle portrait with assembly, mouse/touch repulsion, reconstruction, adaptive quality and static fallbacks. Scroll morphing, constellation, project cards/case studies, live GitHub integration and an approved downloadable resume are **not implemented**.
 
 ## Local development
 
@@ -41,7 +41,7 @@ Browser tests start their own production server; port 3000 must be free. Reports
 - assets: private original inputs, ignored by Git and never served.
 - scripts: local tooling; tests: unit and browser suites; docs: architecture and evidence.
 
-Read [Phase 1 report](docs/PHASE_1_REPORT.md), [progress](docs/PROGRESS.md) and [decisions](docs/DECISION_LOG.md).
+Read [Phase 2 report](docs/PHASE_2_REPORT.md), [Phase 1 report](docs/PHASE_1_REPORT.md), [progress](docs/PROGRESS.md) and [decisions](docs/DECISION_LOG.md).
 
 ## Environment and privacy
 
@@ -50,3 +50,8 @@ Read [Phase 1 report](docs/PHASE_1_REPORT.md), [progress](docs/PROGRESS.md) and 
 Original portrait and resume remain outside public. Resume download is disabled pending an approved update. The current shell has no GitHub statistics or unverified PR claims. Preview metadata disables indexing. Production canonical URLs, sitemap, social images and structured data await an approved domain and reviewed content.
 
 No deployment or push was performed. The foundation and dependency lockfile are included in a local commit as requested by the brief.
+
+## Portrait tooling
+
+Derived public assets are committed; the running app does not need the private original. With the original available, install scripts/requirements-portrait.txt and run python scripts/prepare_portrait.py, then python scripts/test_portrait.py. The original is never overwritten.
+With a production server running, node scripts/capture-portrait.mjs captures desktop/mobile states and frame cadence under docs/evidence/phase2. See the Phase 2 report for measurements, Lighthouse commands and software-rendering limitations.

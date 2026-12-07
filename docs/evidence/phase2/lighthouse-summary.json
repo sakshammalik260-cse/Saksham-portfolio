@@ -1,0 +1,130 @@
+{
+  "mobile": {
+    "tool": "13.7.0",
+    "measuredAt": "2026-12-07T13:46:31.764Z",
+    "scores": {
+      "performance": 71,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63
+    },
+    "metrics": {
+      "first-contentful-paint": {
+        "display": "0.8\u00a0s",
+        "value": 765.2081000000001
+      },
+      "largest-contentful-paint": {
+        "display": "1.2\u00a0s",
+        "value": 1215.2081
+      },
+      "total-blocking-time": {
+        "display": "2,310\u00a0ms",
+        "value": 2310.39595
+      },
+      "cumulative-layout-shift": {
+        "display": "0",
+        "value": 0
+      }
+    },
+    "startup": [
+      {
+        "name": "portrait:context",
+        "startTime": 457.565,
+        "duration": 228.388,
+        "timingType": "Measure"
+      },
+      {
+        "name": "portrait:sampling",
+        "startTime": 708.158,
+        "duration": 35.666,
+        "timingType": "Measure"
+      },
+      {
+        "name": "portrait:compile",
+        "startTime": 935.364,
+        "duration": 17.288,
+        "timingType": "Measure"
+      },
+      {
+        "name": "portrait:init",
+        "startTime": 457.565,
+        "timingType": "Mark"
+      },
+      {
+        "name": "portrait:sample-start",
+        "startTime": 708.158,
+        "timingType": "Mark"
+      },
+      {
+        "name": "portrait:compile-start",
+        "startTime": 935.364,
+        "timingType": "Mark"
+      }
+    ],
+    "note": "Local software WebGL (SwiftShader); Lighthouse simulated throttling. Not physical-device/field results. Mobile target not met."
+  },
+  "desktop": {
+    "tool": "13.7.0",
+    "measuredAt": "2026-12-07T13:51:01.943Z",
+    "scores": {
+      "performance": 94,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 63
+    },
+    "metrics": {
+      "first-contentful-paint": {
+        "display": "0.2\u00a0s",
+        "value": 231.11825
+      },
+      "largest-contentful-paint": {
+        "display": "0.3\u00a0s",
+        "value": 320.2365
+      },
+      "total-blocking-time": {
+        "display": "200\u00a0ms",
+        "value": 204.5
+      },
+      "cumulative-layout-shift": {
+        "display": "0",
+        "value": 0
+      }
+    },
+    "startup": [
+      {
+        "name": "portrait:context",
+        "startTime": 470.2,
+        "duration": 109.683,
+        "timingType": "Measure"
+      },
+      {
+        "name": "portrait:sampling",
+        "startTime": 649.324,
+        "duration": 75.581,
+        "timingType": "Measure"
+      },
+      {
+        "name": "portrait:compile",
+        "startTime": 729.489,
+        "duration": 14.873,
+        "timingType": "Measure"
+      },
+      {
+        "name": "portrait:init",
+        "startTime": 470.2,
+        "timingType": "Mark"
+      },
+      {
+        "name": "portrait:sample-start",
+        "startTime": 649.324,
+        "timingType": "Mark"
+      },
+      {
+        "name": "portrait:compile-start",
+        "startTime": 729.489,
+        "timingType": "Mark"
+      }
+    ],
+    "note": "Local software WebGL (SwiftShader); Lighthouse simulated throttling. Not physical-device/field results. Mobile target not met."
+  }
+}

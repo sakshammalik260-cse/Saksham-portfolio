@@ -7,3 +7,6 @@ next-env.d.ts
 playwright-report
 test-results
 assets
+public/images/portrait/processing.json
+
+docs/evidence/phase2/*.json

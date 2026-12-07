@@ -1,0 +1,9 @@
+node_modules
+.next
+.tools
+tmp
+pnpm-lock.yaml
+next-env.d.ts
+playwright-report
+test-results
+assets

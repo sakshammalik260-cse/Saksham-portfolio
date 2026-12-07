@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+.tools/
+tmp/
+.pnpm-store/
+.env*
+!.env.example
+*.tsbuildinfo
+.vercel/
+# Private source assets must never be committed or served.
+assets/*
+!assets/.gitkeep

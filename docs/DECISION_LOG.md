@@ -1,0 +1,30 @@
+# Decision log
+
+## 2026-12-07 ? Scope
+
+Honor the final explicit Phase 1-only instruction. Defer animations, live integration, content research and resume creation. Hand-initialize Next.js to preserve the existing Git directory and private assets, avoiding scaffold overwrite prompts and starter branding.
+
+## Toolchain
+
+Registry and official docs checked. Next 16.5.0 / React 19.3.1; Tailwind 4.3.5 PostCSS integration; TypeScript 5.9.3 because eslint-config-next declares TypeScript <6.1 (registry latest was 7.0.2); Vitest 4.1.12 and Playwright 1.65.2. Installed pnpm 10.34.9 is retained. Use exact dependency versions and a lockfile.
+Node 26.13.0 is installed and satisfies the chosen tools. Recommend Node 24 LTS; Node 24 has not been tested on this machine.
+ESLint 10 was evaluated after the registry marked 9 out of support, but Next's bundled React/import/accessibility plugins reject 10 in peer requirements. Retain ESLint 9.39.5 as a compatibility exception and track migration with a compatible plugin release. No peer overrides.
+No Three.js, R3F, GSAP or Lenis installed yet; choose versions at the phase they are actually needed.
+
+## Design / content
+
+System fonts avoid remote font dependence and blocking requests. Static editorial reserve for future portrait; no fake face. Functional HTML navigation and skill list work without JS. Explicitly unavailable resume action; no outdated public PDF. The public work section links only to the supplied profile until repositories are inspected.
+
+## Security / deployment
+
+Private assets ignored and kept outside public. Safe HTTPS social/source link helper with explicit host allowlist. Security response headers established. Preview noindex; domain-dependent SEO and deployment configuration deferred. No server/API route/database needed in this phase.
+
+## Evidence sources
+
+- https://nextjs.org/docs/app/getting-started/installation
+- https://nextjs.org/docs/app/guides/upgrading/version-16
+- https://tailwindcss.com/docs/installation/framework-guides/nextjs
+- https://v4.vitest.dev/guide/migration
+- npm registry package metadata and installed peer resolution.
+
+Network/tooling installs required sandbox escalation. Local PDF tooling is isolated in ignored .tools/pdf; intermediate page rendering lives in ignored tmp/pdfs. No source asset overwritten.

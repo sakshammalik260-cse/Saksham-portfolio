@@ -1,0 +1,52 @@
+# Saksham Portfolio
+
+**FROM PARTICLES TO PURPOSE ? V1.0**
+
+A cinematic monochrome developer portfolio for Saksham Malik. Phase 1 provides an accessible, server-rendered foundation and a restrained application shell. The four signature animations, project case studies, live GitHub integration and approved downloadable resume are **not implemented**.
+
+## Local development
+
+Use Node 24 LTS (recommended) or the audited Node 26 runtime, and pnpm 10.34.9.
+
+```powershell
+pnpm.cmd install --frozen-lockfile
+pnpm.cmd dev
+```
+
+Open http://127.0.0.1:3000. The .cmd suffix avoids the host's PowerShell script restrictions; on other platforms use pnpm.
+
+## Validation
+
+```powershell
+pnpm.cmd typecheck
+pnpm.cmd lint
+pnpm.cmd format:check
+pnpm.cmd test
+pnpm.cmd build
+pnpm.cmd exec playwright install chromium
+pnpm.cmd test:e2e
+```
+
+Browser tests start their own production server; port 3000 must be free. Reports: playwright-report/ and test-results/ (ignored). No external network is required by the app. Formatting: pnpm.cmd format.
+
+## Architecture
+
+- src/app: routes, metadata and root layout.
+- src/components/layout, ui, sections: semantic presentation.
+- src/content and src/types: portfolio data and typed contracts.
+- src/lib: small shared utilities.
+- Reserved component boundaries for particles, constellation and projects; reserved features/github and features/portfolio, hooks and shaders.
+- src/styles: Tailwind 4 theme tokens and responsive editorial styling.
+- public/images, projects, documents: approved derived public assets only.
+- assets: private original inputs, ignored by Git and never served.
+- scripts: local tooling; tests: unit and browser suites; docs: architecture and evidence.
+
+Read [Phase 1 report](docs/PHASE_1_REPORT.md), [progress](docs/PROGRESS.md) and [decisions](docs/DECISION_LOG.md).
+
+## Environment and privacy
+
+.env.example contains optional server-only configuration for a future GitHub adapter and an approved site origin. No token or domain is needed in Phase 1. Do not prefix tokens with NEXT_PUBLIC_.
+
+Original portrait and resume remain outside public. Resume download is disabled pending an approved update. The current shell has no GitHub statistics or unverified PR claims. Preview metadata disables indexing. Production canonical URLs, sitemap, social images and structured data await an approved domain and reviewed content.
+
+No deployment or push was performed. The foundation and dependency lockfile are included in a local commit as requested by the brief.

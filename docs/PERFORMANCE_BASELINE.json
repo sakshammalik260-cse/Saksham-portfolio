@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-07",
+  "tool": "13.7.0",
+  "environment": "Windows; Node 26.13.0; localhost Next.js production build; headless Chromium 159; Lighthouse default mobile simulation. Not field data.",
+  "scores": {
+    "performance": 97,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 60
+  },
+  "metrics": {
+    "first-contentful-paint": {
+      "display": "0.8\u00a0s",
+      "value": 796.92715
+    },
+    "largest-contentful-paint": {
+      "display": "0.8\u00a0s",
+      "value": 796.92715
+    },
+    "speed-index": {
+      "display": "0.8\u00a0s",
+      "value": 796.92715
+    },
+    "total-blocking-time": {
+      "display": "210\u00a0ms",
+      "value": 205
+    },
+    "cumulative-layout-shift": {
+      "display": "0",
+      "value": 0
+    }
+  },
+  "logoLabelAudit": 1,
+  "limitations": [
+    "Preview intentionally noindex; SEO target not met.",
+    "No field INP, GPU frame rate, real-device or animation performance measured.",
+    "Single lab run; scores vary."
+  ]
+}
